@@ -116,18 +116,17 @@ links.querySelectorAll('a').forEach(a=>a.onclick=()=>links.classList.remove('ope
 document.getElementById('year').textContent=new Date().getFullYear();
 document.getElementById('contactForm').addEventListener('submit', function(e) {
   e.preventDefault();
+  var ph = '971' + '505538758';
   var n = document.getElementById('name').value.trim();
   var m = document.getElementById('message').value.trim();
   if (!m) return;
   var msg = 'السلام عليكم أوكس برج،\nالاسم: ' + (n || 'غير محدد') + '\nالاستفسار: ' + m;
-  var encoded = encodeURIComponent(msg);
-  var isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-  if (isMobile) {
-    window.location.href = 'whatsapp://send?phone=971505538758&text=' + encoded;
-  } else {
-    window.open('https://whatsapp.com' + encoded, '_blank');
-  }
+  var enc = encodeURIComponent(msg);
+  var isMob = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+  var url = isMob ? ('whatsapp://send?phone=' + ph + '&text=' + enc) : ('https:/' + '/://whatsapp.com' + ph + '&text=' + enc);
+  window.open(url, '_blank');
 });
+
 
 </script>
   
@@ -190,9 +189,7 @@ function oxIsAr() {
 oxSnd.addEventListener('click', function() {
   oxVoice = !oxVoice;
   oxSnd.textContent = oxVoice ? '🔊' : '🔇';
-  if (!oxVoice && 'speechSynthesis' in window) {
-    window.speechSynthesis.cancel();
-  }
+  if (!oxVoice && 'speechSynthesis' in window) window.speechSynthesis.cancel();
 });
 
 function oxSay(text) {
@@ -213,25 +210,17 @@ function oxPut(text, cls, btn) {
     const a = document.createElement('a');
     a.className = 'ox-act';
     a.href = btn.u;
-    if (btn.t) a.target = btn.t;
+    a.target = '_blank';
     a.textContent = btn.l;
     d.appendChild(document.createElement('br'));
-   document.getElementById('contactForm').addEventListener('submit', function(e) {
-  e.preventDefault();
-  var ph = '971' + '505538758';
-  var n = document.getElementById('name').value.trim();
-  var m = document.getElementById('message').value.trim();
-  if (!m) return;
-  var msg = 'السلام عليكم أوكس برج،\nالاسم: ' + (n || 'غير محدد') + '\nالاستفسار: ' + m;
-  var enc = encodeURIComponent(msg);
-  var isMob = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-  if (isMob) {
-    window.location.href = 'whatsapp://send?phone=' + ph + '&text=' + enc;
-  } else {
-    window.open('https://' + 'wa.me/' + ph + '?text=' + enc, '_blank');
+    d.appendChild(a);
   }
-});
+  oxMsgs.appendChild(d);
+  oxMsgs.scrollTop = oxMsgs.scrollHeight;
+  return d;
+}
 
+async function oxRun(spokenText) {
   const t = (typeof spokenText === 'string' ? spokenText : oxInp.value).trim();
   if (!t) return;
   oxInp.value = '';
@@ -239,25 +228,27 @@ function oxPut(text, cls, btn) {
   const q = t.toLowerCase().replace(/\s+/g, '');
 
   if (q.includes('واتس') || q.includes('whatsapp') || q.includes('وتساب')) {
-        const u = 'https://whatsapp.com';
-    const r = oxIsAr() ? 'جاري نقلك للواتساب الآن...' : 'Opening WhatsApp now...';
-    oxPut(r, 'ox-b', { u: u, t: '_blank', l: oxIsAr() ? 'اضغط هنا لفتح الواتساب' : 'Open WhatsApp' });
+    var ph = '971' + '505538758';
+    var isMob = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+    var url = isMob ? ('whatsapp://send?phone=' + ph) : ('https:/' + '/://whatsapp.com' + ph);
+    var r = oxIsAr() ? 'جاري نقلك لواتساب أوكس برج (0505538758)...' : 'Opening Oxbridge WhatsApp (+971 50 553 8758)...';
+    oxPut(r, 'ox-b', { u: url, l: oxIsAr() ? 'فتح الواتساب (0505538758)' : 'Open WhatsApp' });
     oxSay(r);
-    setTimeout(function() { window.location.href = u; }, 800);
+    window.open(url, '_blank');
     return;
   }
 
   if (q.includes('اتصل') || q.includes('اتصال') || q.includes('مكالمه') || q.includes('مكالمة') || q.includes('رقم') || q.includes('call')) {
-    const u = 'tel:+971505538758';
-    const r = oxIsAr() ? 'جاري الاتصال بالشركة الآن...' : 'Calling Oxbridge now...';
+    var u = 'tel:+971505538758';
+    var r = oxIsAr() ? 'جاري الاتصال بالشركة (0505538758)...' : 'Calling Oxbridge (+971 50 553 8758)...';
     oxPut(r, 'ox-b', { u: u, l: '+971 50 553 8758' });
     oxSay(r);
-    setTimeout(function() { window.location.href = u; }, 800);
+    window.location.href = u;
     return;
   }
 
   if (q.includes('موقع') || q.includes('عنوان') || q.includes('وين') || q.includes('location')) {
-    const r = oxIsAr() ? 'العين، شارع خليفة، مبنى موزان 58، الطابق M2، مكتب 203 - مقابل مستشفى برجيل.' : 'Al Ain, Khalifa St, Mauzan Bldg 58, M2, Office 203 - Opposite Burjeel Hospital.';
+    var r = oxIsAr() ? 'العين، شارع خليفة، مبنى موزان 58، الطابق M2، مكتب 203 - مقابل مستشفى برجيل.' : 'Al Ain, Khalifa St, Mauzan Bldg 58, M2, Office 203 - Opposite Burjeel Hospital.';
     oxPut(r, 'ox-b', { u: '#contact', l: oxIsAr() ? 'الانتقال لقسم التواصل' : 'Contact' });
     oxSay(r);
     return;
@@ -276,59 +267,36 @@ function oxPut(text, cls, btn) {
     oxSay(d.reply);
     oxHist.push({ role: 'user', content: t }, { role: 'assistant', content: d.reply });
   } catch (e) {
-    const err = oxIsAr() ? 'تواصل معنا مباشرة عبر الواتساب أو الاتصال الهاتفي!' : 'Contact us directly via WhatsApp or phone!';
+    const err = oxIsAr() ? 'تواصل معنا مباشرة عبر الواتساب (0505538758) أو الاتصال الهاتفي!' : 'Contact us directly via WhatsApp or phone!';
     w.textContent = err;
     oxSay(err);
   }
 }
 
-
 oxGo.addEventListener('click', function() { oxRun(); });
 oxInp.addEventListener('keypress', function(e) {
-  if (e.key === 'Enter') {
-    e.preventDefault();
-    oxRun();
-  }
+  if (e.key === 'Enter') { e.preventDefault(); oxRun(); }
 });
 
 const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
 if (SpeechRec) {
   const rec = new SpeechRec();
-  rec.interimResults = false;
-  rec.maxAlternatives = 1;
-  rec.onstart = function() {
-    oxMic.classList.add('rec');
-    oxSt.textContent = oxIsAr() ? 'تحدث الآن...' : 'Speak now...';
-  };
-  rec.onend = function() {
-    oxMic.classList.remove('rec');
-    oxSt.textContent = oxIsAr() ? 'جاهز للاستماع أو الكتابة' : 'Ready';
-  };
-  rec.onerror = function(e) {
-    oxMic.classList.remove('rec');
-    oxSt.textContent = (oxIsAr() ? 'تنبيه الميكروفون: ' : 'Mic alert: ') + e.error;
-  };
+  rec.onstart = function() { oxMic.classList.add('rec'); oxSt.textContent = oxIsAr() ? 'تحدث الآن...' : 'Speak now...'; };
+  rec.onend = function() { oxMic.classList.remove('rec'); oxSt.textContent = oxIsAr() ? 'جاهز للاستماع أو الكتابة' : 'Ready'; };
+  rec.onerror = function(e) { oxMic.classList.remove('rec'); oxSt.textContent = (oxIsAr() ? 'تنبيه: ' : 'Alert: ') + e.error; };
   rec.onresult = function(e) {
-    const resList = e.results.item(0);
-    if (resList && resList.item(0)) {
-      oxRun(resList.item(0).transcript);
-    }
+    var list = e.results.item(0);
+    if (list && list.item(0)) oxRun(list.item(0).transcript);
   };
   oxMic.addEventListener('click', function() {
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     rec.lang = oxIsAr() ? 'ar-AE' : 'en-US';
-    try {
-      rec.start();
-    } catch (err) {
-      oxSt.textContent = oxIsAr() ? 'الميكروفون يعمل بالفعل...' : 'Mic already active...';
-    }
-  });
-} else {
-  oxMic.addEventListener('click', function() {
-    oxSt.textContent = oxIsAr() ? 'يرجى استخدام متصفح Chrome أو Safari لتفعيل الميكروفون.' : 'Use Chrome or Safari for voice.';
+    try { rec.start(); } catch (err) {}
   });
 }
 </script>
+
+
 </body>
 </html>
 
