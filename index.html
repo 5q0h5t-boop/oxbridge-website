@@ -154,34 +154,157 @@ document.getElementById('contactForm').onsubmit=e=>{e.preventDefault();const n=d
   <div id="ox-st">جاهز للاستماع أو الكتابة</div>
   <div class="ox-bar">
     <button id="ox-mic" type="button">🎤</button>
-    <input id="ox-in" placeholder="اكتب أو تحدث هنا...">
+    <input id="ox-in" type="text" placeholder="اكتب أو تحدث هنا...">
     <button id="ox-go" type="button">إرسال</button>
   </div>
 </div>
 
 <script>
-(function(){
-  const msgs=document.getElementById('ox-msgs'),inp=document.getElementById('ox-in'),go=document.getElementById('ox-go'),mic=document.getElementById('ox-mic'),st=document.getElementById('ox-st'),snd=document.getElementById('ox-snd');
-  let voice=true,hist=[];
-  const ar=()=>document.documentElement.lang!=='en';
-  snd.onclick=()=>{voice=!voice;snd.textContent=voice?'🔊':'🔇';if(!voice&&window.speechSynthesis)speechSynthesis.cancel()};
-  function say(t){if(!voice||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=ar()?'ar-AE':'en-US';speechSynthesis.speak(u)}
-  function put(t,c,b){const d=document.createElement('div');d.className='ox-m '+c;d.textContent=t;if(b){const a=document.createElement('a');a.className='ox-act';a.href=b.u;a.target=b.t||'_self';a.textContent=b.l;d.appendChild(document.createElement('br'));d.appendChild(a)}msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
-  async function run(text){
-    const t=(text||inp.value).trim();if(!t)return;inp.value='';put(t,'ox-u');
-    const q=t.toLowerCase();
-    if(/واتساب|واتس|whatsapp/.test(q)){const u='https://wa.me r=ar()?'جاري نقلك للواتساب...':'Opening WhatsApp...';put(r,'ox-b',{u:u,t:'_blank',l:ar()?'فتح الواتساب':'Open WhatsApp'});say(r);window.open(u,'_blank');return}
-    if(/اتصل|اتصال|مكالمة|هاتف|رقم|call|phone/.test(q)){const u='tel:+971505538758';const r=ar()?'جاري الاتصال بالشركة...':'Calling Oxbridge...';put(r,'ox-b',{u:u,l:'+971 50 553 8758'});say(r);location.href=u;return}
-    if(/موقع|عنوان|وين|location|address/.test(q)){const r=ar()?'العين، شارع خليفة، مبنى موزان 58، الطابق M2، مكتب 203 - مقابل مستشفى برجيل.':'Al Ain, Khalifa St, Mauzan Bldg 58, M2, Office 203 - Opposite Burjeel Hospital.';put(r,'ox-b',{u:'#contact',l:ar()?'قسم التواصل':'Contact'});say(r);return}
-    const w=put(ar()?'جاري الرد...':'Thinking...','ox-b');
-    try{const res=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:t,history:hist.slice(-6),language:ar()?'ar':'en'})});const d=await res.json();if(!res.ok)throw 0;w.textContent=d.reply;say(d.reply);hist.push({role:'user',content:t},{role:'assistant',content:d.reply})}
-    catch(e){const err=ar()?'تواصل معنا مباشرة عبر الواتساب أو الاتصال الهاتفي!':'Contact us directly via WhatsApp or phone!';w.textContent=err;say(err)}
+const oxMsgs = document.getElementById('ox-msgs');
+const oxInp = document.getElementById('ox-in');
+const oxGo = document.getElementById('ox-go');
+const oxMic = document.getElementById('ox-mic');
+const oxSt = document.getElementById('ox-st');
+const oxSnd = document.getElementById('ox-snd');
+let oxVoice = true;
+let oxHist = [];
+
+function oxIsAr() {
+  return document.documentElement.lang !== 'en';
+}
+
+oxSnd.addEventListener('click', function() {
+  oxVoice = !oxVoice;
+  oxSnd.textContent = oxVoice ? '🔊' : '🔇';
+  if (!oxVoice && 'speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
   }
-  go.onclick=()=>run();
-  inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();run()}};
-  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(SR){const r=new SR();r.onstart=()=>{mic.classList.add('rec');st.textContent=ar()?'تحدث الآن...':'Speak now...'};r.onend=()=>{mic.classList.remove('rec');st.textContent=ar()?'جاهز للاستماع أو الكتابة':'Ready'};r.onerror=e=>{st.textContent=(ar()?'خطأ ميكروفون: ':'Mic error: ')+e.error};r.onresult=e=>{run(e.results.item(0).item(0).transcript)};mic.onclick=()=>{if(window.speechSynthesis)speechSynthesis.cancel();r.lang=ar()?'ar-AE':'en-US';try{r.start()}catch(x){}}}
-})();
+});
+
+function oxSay(text) {
+  if (!oxVoice || !('speechSynthesis' in window)) return;
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = oxIsAr() ? 'ar-AE' : 'en-US';
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+function oxPut(text, cls, btn) {
+  const d = document.createElement('div');
+  d.className = 'ox-m ' + cls;
+  d.textContent = text;
+  if (btn) {
+    const a = document.createElement('a');
+    a.className = 'ox-act';
+    a.href = btn.u;
+    if (btn.t) a.target = btn.t;
+    a.textContent = btn.l;
+    d.appendChild(document.createElement('br'));
+    d.appendChild(a);
+  }
+  oxMsgs.appendChild(d);
+  oxMsgs.scrollTop = oxMsgs.scrollHeight;
+  return d;
+}
+
+async function oxRun(spokenText) {
+  const t = (typeof spokenText === 'string' ? spokenText : oxInp.value).trim();
+  if (!t) return;
+  oxInp.value = '';
+  oxPut(t, 'ox-u');
+  const q = t.toLowerCase();
+
+  if (q.indexOf('واتس') !== -1 || q.indexOf('whatsapp') !== -1) {
+    const u = 'https://wa.me';
+    const r = oxIsAr() ? 'جاري نقلك للواتساب...' : 'Opening WhatsApp...';
+    oxPut(r, 'ox-b', { u: u, t: '_blank', l: oxIsAr() ? 'فتح الواتساب' : 'Open WhatsApp' });
+    oxSay(r);
+    window.open(u, '_blank');
+    return;
+  }
+
+  if (q.indexOf('اتصل') !== -1 || q.indexOf('اتصال') !== -1 || q.indexOf('رقم') !== -1 || q.indexOf('call') !== -1) {
+    const u = 'tel:+971505538758';
+    const r = oxIsAr() ? 'جاري الاتصال بالشركة...' : 'Calling Oxbridge...';
+    oxPut(r, 'ox-b', { u: u, l: '+971 50 553 8758' });
+    oxSay(r);
+    window.location.href = u;
+    return;
+  }
+
+  if (q.indexOf('موقع') !== -1 || q.indexOf('عنوان') !== -1 || q.indexOf('وين') !== -1 || q.indexOf('location') !== -1) {
+    const r = oxIsAr() ? 'العين، شارع خليفة، مبنى موزان 58، الطابق M2، مكتب 203 - مقابل مستشفى برجيل.' : 'Al Ain, Khalifa St, Mauzan Bldg 58, M2, Office 203 - Opposite Burjeel Hospital.';
+    oxPut(r, 'ox-b', { u: '#contact', l: oxIsAr() ? 'قسم التواصل' : 'Contact' });
+    oxSay(r);
+    return;
+  }
+
+  const w = oxPut(oxIsAr() ? 'جاري الرد...' : 'Thinking...', 'ox-b');
+  try {
+    const res = await fetch('/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: t, history: oxHist.slice(-6), language: oxIsAr() ? 'ar' : 'en' })
+    });
+    const d = await res.json();
+    if (!res.ok) throw new Error('err');
+    w.textContent = d.reply;
+    oxSay(d.reply);
+    oxHist.push({ role: 'user', content: t }, { role: 'assistant', content: d.reply });
+  } catch (e) {
+    const err = oxIsAr() ? 'تواصل معنا مباشرة عبر الواتساب أو الاتصال الهاتفي!' : 'Contact us directly via WhatsApp or phone!';
+    w.textContent = err;
+    oxSay(err);
+  }
+}
+
+oxGo.addEventListener('click', function() { oxRun(); });
+oxInp.addEventListener('keypress', function(e) {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    oxRun();
+  }
+});
+
+const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (SpeechRec) {
+  const rec = new SpeechRec();
+  rec.interimResults = false;
+  rec.maxAlternatives = 1;
+  rec.onstart = function() {
+    oxMic.classList.add('rec');
+    oxSt.textContent = oxIsAr() ? 'تحدث الآن...' : 'Speak now...';
+  };
+  rec.onend = function() {
+    oxMic.classList.remove('rec');
+    oxSt.textContent = oxIsAr() ? 'جاهز للاستماع أو الكتابة' : 'Ready';
+  };
+  rec.onerror = function(e) {
+    oxMic.classList.remove('rec');
+    oxSt.textContent = (oxIsAr() ? 'تنبيه الميكروفون: ' : 'Mic alert: ') + e.error;
+  };
+  rec.onresult = function(e) {
+    const resList = e.results.item(0);
+    if (resList && resList.item(0)) {
+      oxRun(resList.item(0).transcript);
+    }
+  };
+  oxMic.addEventListener('click', function() {
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    rec.lang = oxIsAr() ? 'ar-AE' : 'en-US';
+    try {
+      rec.start();
+    } catch (err) {
+      oxSt.textContent = oxIsAr() ? 'الميكروفون يعمل بالفعل...' : 'Mic already active...';
+    }
+  });
+} else {
+  oxMic.addEventListener('click', function() {
+    oxSt.textContent = oxIsAr() ? 'يرجى استخدام متصفح Chrome أو Safari لتفعيل الميكروفون.' : 'Use Chrome or Safari for voice.';
+  });
+}
 </script>
 </body>
 </html>
