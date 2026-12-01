@@ -117,38 +117,39 @@ document.getElementById('year').textContent=new Date().getFullYear();
 document.getElementById('contactForm').onsubmit=e=>{e.preventDefault();const n=document.getElementById('name').value.trim(),m=document.getElementById('message').value.trim();if(!m)return;const t=lang==='ar'?`السلام عليكم،\nالاسم: ${n||'غير محدد'}\nالاستفسار: ${m}`:`Hello Oxbridge,\nName: ${n||'N/A'}\nEnquiry: ${m}`;window.open('https://wa.me?text='+encodeURIComponent(t),'_blank')};
 </script>
   
-<!-- OXBRIDGE AI Smart Voice & Chat -->
+<!-- OXBRIDGE AI Mobile-Stable Voice & Chat -->
 <style>
-#ox-ai-launch{position:fixed!important;z-index:99999!important;bottom:22px;left:22px;border:0;border-radius:999px;padding:13px 19px;background:#10245a;color:#fff;box-shadow:0 12px 35px rgba(16,36,90,.35);font:700 14px Tahoma,Arial;cursor:pointer;display:flex;align-items:center;gap:9px}
+#ox-ai-launch{position:fixed!important;z-index:99998!important;bottom:20px;left:20px;border:0;border-radius:999px;padding:13px 19px;background:#10245a;color:#fff;box-shadow:0 12px 35px rgba(16,36,90,.35);font:700 14px Tahoma,Arial;cursor:pointer;display:flex;align-items:center;gap:9px}
 #ox-ai-launch .dot{width:9px;height:9px;border-radius:50%;background:#50dfb0}
-#ox-ai-panel{position:fixed!important;z-index:99999!important;bottom:84px;left:22px;width:min(380px,calc(100vw - 28px));height:min(540px,calc(100vh - 115px));background:#fff;border:1px solid #dce5f2;border-radius:20px;box-shadow:0 25px 75px rgba(12,29,76,.25);display:none;overflow:hidden;flex-direction:column;font-family:Tahoma,Arial,sans-serif}
+#ox-ai-panel{position:fixed!important;z-index:99999!important;bottom:80px;left:20px;width:380px;max-width:calc(100vw - 24px);height:500px;max-height:72dvh;background:#fff;border:1px solid #dce5f2;border-radius:20px;box-shadow:0 25px 75px rgba(12,29,76,.28);display:none;overflow:hidden;flex-direction:column;font-family:Tahoma,Arial,sans-serif}
 #ox-ai-panel.open{display:flex!important}
-.ox-ai-head{background:linear-gradient(120deg,#10245a,#17409b);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}
+.ox-ai-head{background:linear-gradient(120deg,#10245a,#17409b);color:#fff;padding:13px 15px;display:flex;align-items:center;gap:10px;flex-shrink:0}
 .ox-ai-head strong{display:block;font-size:15px}.ox-ai-head small{color:#c8eaff;font-size:11px}
 .ox-head-btns{margin-right:auto;display:flex;gap:6px}[dir="ltr"] .ox-head-btns{margin-right:0;margin-left:auto}
 #ox-ai-tts,#ox-ai-close{background:#ffffff1a;border:0;color:#fff;border-radius:8px;width:32px;height:32px;cursor:pointer;font-size:16px}
 #ox-ai-tts.muted{opacity:.45}
-.ox-ai-messages{flex:1;overflow-y:auto;padding:15px;background:#f7faff;display:flex;flex-direction:column;gap:10px}
-.ox-ai-msg{max-width:88%;padding:11px 13px;border-radius:14px;font-size:13px;line-height:1.6;white-space:pre-wrap}
+.ox-ai-messages{flex:1;overflow-y:auto;padding:14px;background:#f7faff;display:flex;flex-direction:column;gap:10px}
+.ox-ai-msg{max-width:88%;padding:10px 13px;border-radius:14px;font-size:13px;line-height:1.6;white-space:pre-wrap}
 .ox-ai-msg.bot{background:#fff;color:#263653;border:1px solid #e5ebf4;align-self:flex-start}
 .ox-ai-msg.user{background:#173b91;color:#fff;align-self:flex-end}
 .ox-action-btn{display:inline-block;margin-top:8px;padding:7px 14px;background:#19b9dc;color:#06264c;border-radius:10px;font-weight:700;font-size:12px}
-.ox-ai-status{font-size:11px;color:#73809a;padding:4px 15px;background:#f7faff}
-.ox-ai-form{display:flex;gap:6px;padding:10px;border-top:1px solid #e8edf5;background:#fff;align-items:center}
-#ox-ai-input{flex:1;border:1px solid #dce4f0;border-radius:12px;padding:10px;font:13px Tahoma,Arial;margin:0}
-#ox-ai-mic{border:1px solid #dce4f0;border-radius:12px;background:#f0f6ff;color:#10245a;width:40px;height:40px;cursor:pointer;font-size:17px}
+.ox-ai-status{font-size:11px;color:#52607a;padding:5px 14px;background:#eef5ff;flex-shrink:0}
+.ox-ai-form{display:flex;gap:6px;padding:10px;border-top:1px solid #e8edf5;background:#fff;align-items:center;flex-shrink:0}
+#ox-ai-input{flex:1;border:1px solid #dce4f0;border-radius:12px;padding:10px;font:16px Tahoma,Arial;margin:0;min-width:0}
+#ox-ai-mic{border:1px solid #dce4f0;border-radius:12px;background:#f0f6ff;color:#10245a;width:42px;height:42px;cursor:pointer;font-size:18px;flex-shrink:0}
 #ox-ai-mic.recording{background:#e32636;color:#fff}
-#ox-ai-send{border:0;border-radius:12px;background:#19b9dc;color:#06264c;font-weight:800;height:40px;padding:0 14px;cursor:pointer}
+#ox-ai-send{border:0;border-radius:12px;background:#19b9dc;color:#06264c;font-weight:800;height:42px;padding:0 14px;cursor:pointer;flex-shrink:0}
+@media(max-width:520px){#ox-ai-panel{left:12px;right:12px;width:auto;bottom:74px;height:65dvh}}
 </style>
 
-<button id="ox-ai-launch" type="button" onclick="document.getElementById('ox-ai-panel').classList.toggle('open')"><span class="dot"></span><span data-ar="اسأل مساعد أوكسبرج" data-en="Ask Oxbridge AI">اسأل مساعد أوكسبرج</span></button>
+<button id="ox-ai-launch" type="button"><span class="dot"></span><span data-ar="اسأل مساعد أوكسبرج" data-en="Ask Oxbridge AI">اسأل مساعد أوكسبرج</span></button>
 
 <section id="ox-ai-panel">
   <div class="ox-ai-head">
     <div><strong>OXBRIDGE AI</strong><small data-ar="المساعد الصوتي والذكي" data-en="Voice &amp; Smart Assistant">المساعد الصوتي والذكي</small></div>
     <div class="ox-head-btns">
       <button id="ox-ai-tts" type="button">🔊</button>
-      <button id="ox-ai-close" type="button" onclick="document.getElementById('ox-ai-panel').classList.remove('open')">×</button>
+      <button id="ox-ai-close" type="button">×</button>
     </div>
   </div>
   <div class="ox-ai-messages" id="ox-ai-messages">
@@ -157,25 +158,28 @@ document.getElementById('contactForm').onsubmit=e=>{e.preventDefault();const n=d
   <div class="ox-ai-status" id="ox-ai-status" data-ar="اضغط 🎤 للتحدث صوتياً أو اكتب طلبك." data-en="Tap 🎤 to speak or type your request.">اضغط 🎤 للتحدث صوتياً أو اكتب طلبك.</div>
   <form class="ox-ai-form" id="ox-ai-form">
     <button id="ox-ai-mic" type="button">🎤</button>
-    <input id="ox-ai-input" autocomplete="off" required placeholder="اكتب أو تحدث هنا...">
+    <input id="ox-ai-input" autocomplete="off" placeholder="اكتب أو تحدث هنا...">
     <button id="ox-ai-send" type="submit">إرسال</button>
   </form>
 </section>
 
 <script>
 (function(){
-  const f=document.getElementById('ox-ai-form'),i=document.getElementById('ox-ai-input'),m=document.getElementById('ox-ai-messages'),s=document.getElementById('ox-ai-send'),mic=document.getElementById('ox-ai-mic'),tts=document.getElementById('ox-ai-tts'),st=document.getElementById('ox-ai-status');
-  let h=[],voiceOn=true;
+  const p=document.getElementById('ox-ai-panel'),l=document.getElementById('ox-ai-launch'),c=document.getElementById('ox-ai-close'),f=document.getElementById('ox-ai-form'),i=document.getElementById('ox-ai-input'),m=document.getElementById('ox-ai-messages'),s=document.getElementById('ox-ai-send'),mic=document.getElementById('ox-ai-mic'),tts=document.getElementById('ox-ai-tts'),st=document.getElementById('ox-ai-status');
+  let h=[],voiceOn=true,isRec=false;
   const cl=()=>document.documentElement.lang==='en'?'en':'ar';
+  l.addEventListener('click',e=>{e.stopPropagation();p.classList.toggle('open')});
+  c.addEventListener('click',e=>{e.stopPropagation();p.classList.remove('open');if('speechSynthesis'in window)window.speechSynthesis.cancel()});
+  p.addEventListener('click',e=>e.stopPropagation());
   function speak(t){if(!voiceOn||!('speechSynthesis'in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=cl()==='ar'?'ar-AE':'en-US';window.speechSynthesis.speak(u)}
-  tts.onclick=()=>{voiceOn=!voiceOn;tts.textContent=voiceOn?'🔊':'🔇';tts.classList.toggle('muted',!voiceOn);if(!voiceOn&&'speechSynthesis'in window)window.speechSynthesis.cancel()};
+  tts.addEventListener('click',()=>{voiceOn=!voiceOn;tts.textContent=voiceOn?'🔊':'🔇';tts.classList.toggle('muted',!voiceOn);if(!voiceOn&&'speechSynthesis'in window)window.speechSynthesis.cancel()});
   function add(t,w,btn){const e=document.createElement('div');e.className='ox-ai-msg '+w;e.textContent=t;if(btn){const a=document.createElement('a');a.className='ox-action-btn';a.href=btn.url;a.target=btn.target||'_self';a.textContent=btn.label;e.appendChild(document.createElement('br'));e.appendChild(a)}m.appendChild(e);m.scrollTop=m.scrollHeight;return e}
   function smartAction(t){
     const q=t.toLowerCase(),en=cl()==='en';
     if(/واتساب|واتس|whatsapp/.test(q)){const u='https://wa.me(en?'Hello Oxbridge':'السلام عليكم أوكسبرج');const r=en?'Opening WhatsApp now...':'جاري نقلك إلى الواتساب الآن...';add(r,'bot',{url:u,target:'_blank',label:en?'Open WhatsApp':'فتح الواتساب'});speak(r);setTimeout(()=>window.open(u,'_blank'),600);return true}
     if(/اتصل|اتصال|مكالمة|هاتف|رقم|call|phone/.test(q)){const u='tel:+971505538758';const r=en?'Calling Oxbridge (+971 50 553 8758)...':'جاري الاتصال بالشركة على الرقم 0505538758...';add(r,'bot',{url:u,label:en?'Call Now':'اتصال مباشر'});speak(r);setTimeout(()=>{window.location.href=u},600);return true}
     if(/ايميل|إيميل|بريد|email/.test(q)){const u='mailto:oxbridge.uae@gmail.com';const r=en?'Opening email...':'جاري فتح البريد الإلكتروني...';add(r,'bot',{url:u,label:'oxbridge.uae@gmail.com'});speak(r);setTimeout(()=>{window.location.href=u},600);return true}
-    if(/موقع|عنوان|وين|location|address/.test(q)){const r=en?'Al Ain, Khalifa St, Mauzan Bldg 58, M2, Office 203 - Opposite Burjeel Hospital.':'العين، شارع خليفة، مبنى موزان 58، الطابق M2، مكتب 203 - مقابل مستشفى برجيل.';add(r,'bot',{url:'#contact',label:en?'Contact Section':'قسم التواصل'});speak(r);return true}
+    if(/موقع|عنوان|مكان|وين|location|address/.test(q)){const r=en?'Al Ain, Khalifa St, Mauzan Bldg 58, M2, Office 203 - Opposite Burjeel Hospital.':'العين، شارع خليفة، مبنى موزان 58، الطابق M2، مكتب 203 - مقابل مستشفى برجيل.';add(r,'bot',{url:'#contact',label:en?'Contact Section':'قسم التواصل'});speak(r);return true}
     return false;
   }
   async function sendMsg(t){
@@ -186,16 +190,16 @@ document.getElementById('contactForm').onsubmit=e=>{e.preventDefault();const n=d
     catch(e){const err=cl()==='ar'?'يمكنك التواصل معنا مباشرة عبر الواتساب أو الاتصال الهاتفي!':'Contact us directly via WhatsApp or phone call!';w.textContent=err;speak(err)}
     finally{s.disabled=false;s.textContent=cl()==='ar'?'إرسال':'Send'}
   }
-  f.onsubmit=e=>{e.preventDefault();sendMsg(i.value.trim())};
+  f.addEventListener('submit',e=>{e.preventDefault();sendMsg(i.value.trim())});
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(SR){
-    const rec=new SR();
-    rec.onstart=()=>{mic.classList.add('recording');st.textContent=cl()==='ar'?'تحدث الآن...':'Speak now...'};
-    rec.onend=()=>{mic.classList.remove('recording');st.textContent=cl()==='ar'?'اضغط 🎤 للتحدث صوتياً أو اكتب طلبك.':'Tap 🎤 to speak or type.'};
+    const rec=new SR();rec.continuous=false;rec.interimResults=false;
+    rec.onstart=()=>{isRec=true;mic.classList.add('recording');st.textContent=cl()==='ar'?'جاري الاستماع... تحدث الآن':'Listening... Speak now'};
+    rec.onend=()=>{isRec=false;mic.classList.remove('recording');st.textContent=cl()==='ar'?'اضغط 🎤 للتحدث صوتياً أو اكتب طلبك.':'Tap 🎤 to speak or type.'};
+    rec.onerror=ev=>{isRec=false;mic.classList.remove('recording');st.textContent=cl()==='ar'?'يرجى السماح بصلاحية الميكروفون في المتصفح ('+ev.error+')':'Please allow microphone access ('+ev.error+')'};
     rec.onresult=e=>{const txt=e.results.item(0).item(0).transcript;if(txt)sendMsg(txt)};
-    mic.onclick=()=>{if('speechSynthesis'in window)window.speechSynthesis.cancel();rec.lang=cl()==='ar'?'ar-AE':'en-US';try{rec.start()}catch(e){}};
-  }else{mic.style.display='none'}
-
+    mic.addEventListener('click',()=>{if(isRec){rec.stop();return}if('speechSynthesis'in window)window.speechSynthesis.cancel();rec.lang=cl()==='ar'?'ar-AE':'en-US';try{rec.start()}catch(e){}});
+  }else{mic.addEventListener('click',()=>{st.textContent=cl()==='ar'?'متصفحك لا يدعم التحدث الصوتي، يرجى استخدام Chrome أو Safari.':'Voice input not supported in this browser.'})}
 })();
 </script>
 
