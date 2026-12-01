@@ -10,7 +10,7 @@ app.use(express.static(__dirname));
 
 const port = Number(process.env.PORT || 3000);
 const apiKey = process.env.GEMINI_API_KEY;
-const models = ["gemini-2.5-flash-lite", "gemini-3.8-flash"];
+const models = ["gemini-3.5-flash-lite", "gemini-3.8-flash"];
 
 const hits = new Map();
 app.use("/api", (req, res, next) => {
