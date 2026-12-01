@@ -188,7 +188,14 @@ document.getElementById('contactForm').onsubmit=e=>{e.preventDefault();const n=d
   }
   f.onsubmit=e=>{e.preventDefault();sendMsg(i.value.trim())};
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(SR){const rec=new SR();rec.onstart=()=>{mic.classList.add('recording');st.textContent=cl()==='ar'?'تحدث الآن...':'Speak now...'};rec.onend=()=>{mic.classList.remove('recording');st.textContent=cl()==='ar'?'اضغط 🎤 للتحدث صوتياً أو اكتب طلبك.':'Tap 🎤 to speak or type.'};rec.onresult=e=>{if(e.results[0][0].transcript)sendMsg(e.results[0][0].transcript)};mic.onclick=()=>{if('speechSynthesis'in window)window.speechSynthesis.cancel();rec.lang=cl()==='ar'?'ar-AE':'en-US';try{rec.start()}catch(e){}}}else{mic.style.display='none'}
+  if(SR){
+    const rec=new SR();
+    rec.onstart=()=>{mic.classList.add('recording');st.textContent=cl()==='ar'?'تحدث الآن...':'Speak now...'};
+    rec.onend=()=>{mic.classList.remove('recording');st.textContent=cl()==='ar'?'اضغط 🎤 للتحدث صوتياً أو اكتب طلبك.':'Tap 🎤 to speak or type.'};
+    rec.onresult=e=>{const txt=e.results.item(0).item(0).transcript;if(txt)sendMsg(txt)};
+    mic.onclick=()=>{if('speechSynthesis'in window)window.speechSynthesis.cancel();rec.lang=cl()==='ar'?'ar-AE':'en-US';try{rec.start()}catch(e){}};
+  }else{mic.style.display='none'}
+
 })();
 </script>
 
