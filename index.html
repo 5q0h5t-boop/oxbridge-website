@@ -119,12 +119,12 @@ document.getElementById('contactForm').addEventListener('submit', function(e) {
   var ph = '971' + '505538758';
   var n = document.getElementById('name').value.trim();
   var m = document.getElementById('message').value.trim();
-  if (!m) return;
+  if (!m) { alert(lang === 'ar' ? 'يرجى كتابة استفسارك أولاً' : 'Please write your message'); return; }
   var msg = 'السلام عليكم أوكس برج،\nالاسم: ' + (n || 'غير محدد') + '\nالاستفسار: ' + m;
   var enc = encodeURIComponent(msg);
   var isMob = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-  var url = isMob ? ('whatsapp://send?phone=' + ph + '&text=' + enc) : ('https:/' + '/://whatsapp.com' + ph + '&text=' + enc);
-  window.open(url, '_blank');
+  var url = isMob ? ('whatsapp://send?phone=' + ph + '&text=' + enc) : ('https://' + '://whatsapp.com' + ph + '&text=' + enc);
+  window.location.href = url;
 });
 
 
