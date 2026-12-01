@@ -214,29 +214,29 @@ async function oxRun(spokenText) {
   if (!t) return;
   oxInp.value = '';
   oxPut(t, 'ox-u');
-  const q = t.toLowerCase();
+  const q = t.toLowerCase().replace(/\s+/g, '');
 
-  if (q.indexOf('واتس') !== -1 || q.indexOf('whatsapp') !== -1) {
+  if (q.includes('واتس') || q.includes('whatsapp') || q.includes('وتساب')) {
     const u = 'https://wa.me';
-    const r = oxIsAr() ? 'جاري نقلك للواتساب...' : 'Opening WhatsApp...';
-    oxPut(r, 'ox-b', { u: u, t: '_blank', l: oxIsAr() ? 'فتح الواتساب' : 'Open WhatsApp' });
+    const r = oxIsAr() ? 'جاري نقلك للواتساب الآن...' : 'Opening WhatsApp now...';
+    oxPut(r, 'ox-b', { u: u, t: '_blank', l: oxIsAr() ? 'اضغط هنا لفتح الواتساب' : 'Open WhatsApp' });
     oxSay(r);
-    window.open(u, '_blank');
+    setTimeout(function() { window.location.href = u; }, 800);
     return;
   }
 
-  if (q.indexOf('اتصل') !== -1 || q.indexOf('اتصال') !== -1 || q.indexOf('رقم') !== -1 || q.indexOf('call') !== -1) {
+  if (q.includes('اتصل') || q.includes('اتصال') || q.includes('مكالمه') || q.includes('مكالمة') || q.includes('رقم') || q.includes('call')) {
     const u = 'tel:+971505538758';
-    const r = oxIsAr() ? 'جاري الاتصال بالشركة...' : 'Calling Oxbridge...';
+    const r = oxIsAr() ? 'جاري الاتصال بالشركة الآن...' : 'Calling Oxbridge now...';
     oxPut(r, 'ox-b', { u: u, l: '+971 50 553 8758' });
     oxSay(r);
-    window.location.href = u;
+    setTimeout(function() { window.location.href = u; }, 800);
     return;
   }
 
-  if (q.indexOf('موقع') !== -1 || q.indexOf('عنوان') !== -1 || q.indexOf('وين') !== -1 || q.indexOf('location') !== -1) {
+  if (q.includes('موقع') || q.includes('عنوان') || q.includes('وين') || q.includes('location')) {
     const r = oxIsAr() ? 'العين، شارع خليفة، مبنى موزان 58، الطابق M2، مكتب 203 - مقابل مستشفى برجيل.' : 'Al Ain, Khalifa St, Mauzan Bldg 58, M2, Office 203 - Opposite Burjeel Hospital.';
-    oxPut(r, 'ox-b', { u: '#contact', l: oxIsAr() ? 'قسم التواصل' : 'Contact' });
+    oxPut(r, 'ox-b', { u: '#contact', l: oxIsAr() ? 'الانتقال لقسم التواصل' : 'Contact' });
     oxSay(r);
     return;
   }
@@ -259,6 +259,7 @@ async function oxRun(spokenText) {
     oxSay(err);
   }
 }
+
 
 oxGo.addEventListener('click', function() { oxRun(); });
 oxInp.addEventListener('keypress', function(e) {
