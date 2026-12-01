@@ -93,13 +93,12 @@ footer{background:#0b1941;color:#cbd8f3;padding:28px 0}.foot{display:flex;justif
 <div class="contact-line"><b data-ar="إنستغرام" data-en="Instagram">إنستغرام</b><a href="https://instagram.com" target="_blank" dir="ltr" style="color:var(--blue);font-weight:700">@oxbridgeuae</a></div>
 </div>
 <div class="contact-line"><b data-ar="الهاتف والواتساب" data-en="Phone &amp; WhatsApp">الهاتف والواتساب</b><div class="phones" dir="ltr"><a href="https://wa.me" target="_blank">+971 55 888 6816</a><a href="https://wa.me" target="_blank">+971 50 553 8758</a><a href="tel:+97137629990">+971 3 762 9990</a></div></div>
+<div class="contact-line"><b data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</b><a href="mailto:oxbridge.uae@gmail.com" dir="ltr" style="color:var(--blue);font-weight:700">oxbridge.uae@gmail.com</a></div>
+<div class="contact-line"><b data-ar="إنستغرام" data-en="Instagram">إنستغرام</b><a href="https://instagram.com" target="_blank" dir="ltr" style="color:var(--blue);font-weight:700">@oxbridgeuae</a></div>
+</div>
+<div class="contact-card">
 <h3 data-ar="أرسل استفسارك عبر واتساب" data-en="Send Enquiry via WhatsApp">أرسل استفسارك عبر واتساب</h3>
-<form id="contactForm">
-<label for="name" data-ar="الاسم" data-en="Name">الاسم</label>
-<input id="name" required placeholder="الاسم الكامل">
-<label for="message" data-ar="رسالتك" data-en="Message">رسالتك</label>
-<textarea id="message" required rows="4" placeholder="اكتب رسالتك هنا"></textarea>
-<button class="btn primary" type="submit" data-ar="إرسال عبر واتساب" data-en="Send via WhatsApp">إرسال عبر واتساب</button>
+ via WhatsApp">إرسال عبر واتساب</button>
 </form>
 </div>
 </div>
@@ -125,7 +124,7 @@ document.getElementById('contactForm').addEventListener('submit', function(e) {
   var isMob = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
   var url = isMob ? ('whatsapp://send?phone=' + ph + '&text=' + enc) : ('https://whatsapp.com' + ph + '&text=' + enc);
   window.location.href = url;
-});
+  var url = isMob ? ('whatsapp://send?phone=' + ph + '&text=' + enc) : ('https://whatsapp.com' + ph + '&text=' + enc);
 
 
 </script>
@@ -232,7 +231,7 @@ async function oxRun(spokenText) {
     var isMob = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
 var url = isMob ? ('whatsapp://send?phone=' + ph) : ('https://whatsapp.com' + ph);
     var r = oxIsAr() ? 'جاري نقلك لواتساب أوكس برج (0505538758)...' : 'Opening Oxbridge WhatsApp (+971 50 553 8758)...';
-    oxPut(r, 'ox-b', { u: url, l: oxIsAr() ? 'فتح الواتساب (0505538758)' : 'Open WhatsApp' });
+var url = isMob ? ('whatsapp://send?phone=' + ph) : ('https://whatsapp.com' + ph);
     oxSay(r);
 window.location.href = url;
     return;
