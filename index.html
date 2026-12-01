@@ -114,7 +114,21 @@ langBtn.onclick=()=>{lang=lang==='ar'?'en':'ar';document.documentElement.lang=la
 menuBtn.onclick=()=>links.classList.toggle('open');
 links.querySelectorAll('a').forEach(a=>a.onclick=()=>links.classList.remove('open'));
 document.getElementById('year').textContent=new Date().getFullYear();
-document.getElementById('contactForm').onsubmit=e=>{e.preventDefault();const n=document.getElementById('name').value.trim(),m=document.getElementById('message').value.trim();if(!m)return;const t=lang==='ar'?`السلام عليكم أوكس برج،\nالاسم: ${n||'غير محدد'}\nالاستفسار: ${m}`:`Hello Oxbridge,\nName: ${n||'N/A'}\nEnquiry: ${m}`;window.location.href='https://whatsapp.com};
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  var n = document.getElementById('name').value.trim();
+  var m = document.getElementById('message').value.trim();
+  if (!m) return;
+  var msg = 'السلام عليكم أوكس برج،\nالاسم: ' + (n || 'غير محدد') + '\nالاستفسار: ' + m;
+  var encoded = encodeURIComponent(msg);
+  var isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+  if (isMobile) {
+    window.location.href = 'whatsapp://send?phone=971505538758&text=' + encoded;
+  } else {
+    window.open('https://whatsapp.com' + encoded, '_blank');
+  }
+});
+
 </script>
   
 <!-- OXBRIDGE AI -->
@@ -202,14 +216,22 @@ function oxPut(text, cls, btn) {
     if (btn.t) a.target = btn.t;
     a.textContent = btn.l;
     d.appendChild(document.createElement('br'));
-    d.appendChild(a);
+   document.getElementById('contactForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  var ph = '971' + '505538758';
+  var n = document.getElementById('name').value.trim();
+  var m = document.getElementById('message').value.trim();
+  if (!m) return;
+  var msg = 'السلام عليكم أوكس برج،\nالاسم: ' + (n || 'غير محدد') + '\nالاستفسار: ' + m;
+  var enc = encodeURIComponent(msg);
+  var isMob = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+  if (isMob) {
+    window.location.href = 'whatsapp://send?phone=' + ph + '&text=' + enc;
+  } else {
+    window.open('https://' + 'wa.me/' + ph + '?text=' + enc, '_blank');
   }
-  oxMsgs.appendChild(d);
-  oxMsgs.scrollTop = oxMsgs.scrollHeight;
-  return d;
-}
+});
 
-async function oxRun(spokenText) {
   const t = (typeof spokenText === 'string' ? spokenText : oxInp.value).trim();
   if (!t) return;
   oxInp.value = '';
