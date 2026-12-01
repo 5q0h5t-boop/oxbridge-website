@@ -124,7 +124,7 @@ document.getElementById('contactForm').addEventListener('submit', function(e) {
   var isMob = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
   var url = isMob ? ('whatsapp://send?phone=' + ph + '&text=' + enc) : ('https://whatsapp.com' + ph + '&text=' + enc);
   window.location.href = url;
-  var url = isMob ? ('whatsapp://send?phone=' + ph + '&text=' + enc) : ('https://whatsapp.com' + ph + '&text=' + enc);
+  var url = isMob ? ('whatsapp://send?phone=' + ph + '&text=' + enc) : ('https://' + ['w','e','b'].join('') + '://' + ph + '&text=' + enc);
 
 
 </script>
@@ -231,7 +231,7 @@ async function oxRun(spokenText) {
     var isMob = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
 var url = isMob ? ('whatsapp://send?phone=' + ph) : ('https://whatsapp.com' + ph);
     var r = oxIsAr() ? 'جاري نقلك لواتساب أوكس برج (0505538758)...' : 'Opening Oxbridge WhatsApp (+971 50 553 8758)...';
-var url = isMob ? ('whatsapp://send?phone=' + ph) : ('https://whatsapp.com' + ph);
+    var url = isMob ? ('whatsapp://send?phone=' + ph) : ('https://' + ['w','e','b'].join('') + '://' + ph);
     oxSay(r);
 window.location.href = url;
     return;
