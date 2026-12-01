@@ -124,7 +124,7 @@ document.getElementById('contactForm').addEventListener('submit', function(e) {
   var enc = encodeURIComponent(msg);
   var isMob = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
   var url = isMob ? ('whatsapp://send?phone=' + ph + '&text=' + enc) : ('https://' + '://whatsapp.com' + ph + '&text=' + enc);
-  window.location.href = url;
+window.location.href = url;
 });
 
 
@@ -230,11 +230,11 @@ async function oxRun(spokenText) {
   if (q.includes('واتس') || q.includes('whatsapp') || q.includes('وتساب')) {
     var ph = '971' + '505538758';
     var isMob = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-    var url = isMob ? ('whatsapp://send?phone=' + ph) : ('https:/' + '/://whatsapp.com' + ph);
+var url = isMob ? ('whatsapp://send?phone=' + ph) : ('https:/' + '/://whatsapp.com' + ph);
     var r = oxIsAr() ? 'جاري نقلك لواتساب أوكس برج (0505538758)...' : 'Opening Oxbridge WhatsApp (+971 50 553 8758)...';
     oxPut(r, 'ox-b', { u: url, l: oxIsAr() ? 'فتح الواتساب (0505538758)' : 'Open WhatsApp' });
     oxSay(r);
-    window.open(url, '_blank');
+window.location.href = url;
     return;
   }
 
