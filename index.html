@@ -103,21 +103,55 @@ footer{background:#0b1941;color:#cbd8f3;padding:28px 0}.foot{display:flex;justif
 <textarea id="message" required rows="4" placeholder="اكتب رسالتك هنا"></textarea>
 <button class="btn primary" type="submit" data-ar="إرسال عبر واتساب" data-en="Send via WhatsApp">إرسال عبر واتساب</button>
 </form>
+<script>
 const yearElement = document.getElementById('year');
 if (yearElement) {
     yearElement.textContent = new Date().getFullYear();
 }
-</div>
-</div></section>
 
-langBtn.onclick=()=>{lang=lang==='ar'?'en':'ar';document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.querySelectorAll('[data-ar][data-en]').forEach(el=>{el.innerHTML=el.dataset[lang]});langBtn.textContent=lang==='ar'?'English':'العربية';document.getElementById('name').placeholder=lang==='ar'?'الاسم الكامل':'Full name';document.getElementById('message').placeholder=lang==='ar'?'اكتب رسالتك هنا':'Write your message here'};
-menuBtn.onclick=()=>links.classList.toggle('open');
-links.querySelectorAll('a').forEach(a=>a.onclick=()=>links.classList.remove('open'));
-document.getElementById('year').textContent=new Date().getFullYear();
+langBtn.onclick = () => {
+    lang = lang === 'ar' ? 'en' : 'ar';
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+    document.querySelectorAll('[data-ar][data-en]').forEach(el => {
+        el.innerHTML = el.dataset[lang];
+    });
+
+    langBtn.textContent = lang === 'ar' ? 'English' : 'العربية';
+
+    document.getElementById('name').placeholder =
+        lang === 'ar' ? 'الاسم الكامل' : 'Full Name';
+
+    document.getElementById('message').placeholder =
+        lang === 'ar' ? 'اكتب رسالتك هنا' : 'Write your message here';
+};
+
+menuBtn.onclick = () => links.classList.toggle('open');
+
+links.querySelectorAll('a').forEach(a => {
+    a.onclick = () => links.classList.remove('open');
+});
+
 document.getElementById('contactForm').addEventListener('submit', function(e) {
-  e.preventDefault();
-  var ph = '971' + '505538758';
-  var n = document.getElementById('name').value.trim();
+    e.preventDefault();
+
+    const phone = '971505538758';
+    const name = document.getElementById('name').value.trim();
+    const message = document.getElementById('message').value.trim();
+
+    if (!name || !message) {
+        alert(lang === 'ar' ? 'يرجى كتابة الاسم والرسالة' : 'Please enter your name and message');
+        return;
+    }
+
+    const msg = (lang === 'ar' ? 'السلام عليكم، أنا ' : 'Hello, my name is ')
+        + name + '\n' + message;
+
+    const url = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(msg);
+    window.open(url, '_blank');
+});
+</script>
   var m = document.getElementById('message').value.trim();
   if (!m) { alert(lang === 'ar' ? 'يرجى كتابة استفسارك أولاً' : 'Please write your message'); return; }
   var msg = 'السلام عليكم أوكس برج،\nالاسم: ' + (n || 'غير محدد') + '\nالاستفسار: ' + m;
