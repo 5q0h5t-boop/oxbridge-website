@@ -86,12 +86,10 @@ footer{background:#0b1941;color:#cbd8f3;padding:28px 0}.foot{display:flex;justif
 <div class="section-head"><div class="kicker" data-ar="تواصل معنا" data-en="CONTACT US">تواصل معنا</div><h2 data-ar="معلومات التواصل والاستفسار" data-en="Contact Information &amp; Enquiry">معلومات التواصل والاستفسار</h2></div>
 <div class="contact-grid">
 <div class="contact-card">
+<div class="contact-grid">
+<div class="contact-card">
 <h3 data-ar="بيانات الشركة" data-en="Company Details">بيانات الشركة</h3>
 <div class="contact-line"><b data-ar="العنوان" data-en="Address">العنوان</b><span data-ar="مبنى رقم 58، الطابق M2، مكتب رقم 203، مبنى موزان - مقابل مستشفى برجيل، شارع خليفة - العين" data-en="Building No. 58, Office 203, M2, Mauzan Building - Opposite Burjeel Hospital, Khalifa Street - Al Ain">مبنى رقم 58، الطابق M2، مكتب رقم 203، مبنى موزان - مقابل مستشفى برجيل، شارع خليفة - العين</span></div>
-<div class="contact-line"><b data-ar="الهاتف والواتساب" data-en="Phone &amp; WhatsApp">الهاتف والواتساب</b><div class="phones" dir="ltr"><a href="https://wa.me" target="_blank">+971 55 888 6816</a><a href="https://wa.me" target="_blank">+971 50 553 8758</a><a href="tel:+97137629990">+971 3 762 9990</a></div></div>
-<div class="contact-line"><b data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</b><a href="mailto:oxbridge.uae@gmail.com" dir="ltr" style="color:var(--blue);font-weight:700">oxbridge.uae@gmail.com</a></div>
-<div class="contact-line"><b data-ar="إنستغرام" data-en="Instagram">إنستغرام</b><a href="https://instagram.com" target="_blank" dir="ltr" style="color:var(--blue);font-weight:700">@oxbridgeuae</a></div>
-</div>
 <div class="contact-line"><b data-ar="الهاتف والواتساب" data-en="Phone &amp; WhatsApp">الهاتف والواتساب</b><div class="phones" dir="ltr"><a href="https://wa.me" target="_blank">+971 55 888 6816</a><a href="https://wa.me" target="_blank">+971 50 553 8758</a><a href="tel:+97137629990">+971 3 762 9990</a></div></div>
 <div class="contact-line"><b data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</b><a href="mailto:oxbridge.uae@gmail.com" dir="ltr" style="color:var(--blue);font-weight:700">oxbridge.uae@gmail.com</a></div>
 <div class="contact-line"><b data-ar="إنستغرام" data-en="Instagram">إنستغرام</b><a href="https://instagram.com" target="_blank" dir="ltr" style="color:var(--blue);font-weight:700">@oxbridgeuae</a></div>
@@ -103,6 +101,12 @@ footer{background:#0b1941;color:#cbd8f3;padding:28px 0}.foot{display:flex;justif
 <input id="name" required placeholder="الاسم الكامل">
 <label for="message" data-ar="رسالتك" data-en="Message">رسالتك</label>
 <textarea id="message" required rows="4" placeholder="اكتب رسالتك هنا"></textarea>
+<button class="btn primary" type="submit" data-ar="إرسال عبر واتساب" data-en="Send via WhatsApp">إرسال عبر واتساب</button>
+</form>
+</div>
+</div>
+
+
 <button class="btn primary" type="submit" data-ar="إرسال عبر واتساب" data-en="Send via WhatsApp">إرسال عبر واتساب</button>
 </form>
 </div>
@@ -135,7 +139,7 @@ document.getElementById('contactForm').addEventListener('submit', function(e) {
 #ox-box{position:fixed;bottom:80px;left:20px;z-index:99999;width:360px;max-width:calc(100vw - 24px);height:480px;max-height:70dvh;background:#fff;border:1px solid #dce5f2;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.25);display:none;flex-direction:column;overflow:hidden;font-family:Tahoma,Arial}
 #ox-box.show{display:flex}
 .ox-top{background:#10245a;color:#fff;padding:12px 15px;display:flex;justify-content:space-between;align-items:center}
-.ox-top button{background:#ffffff22;border:0;color:#fff;border-radius:8px;width:30px;height:30px;cursor:pointer;font-size:16px}
+#ox-btn{position:fixed;bottom:20px;left:20px;z-index:99998;background:#10245a;color:#fff;border:0;border-radius:50px;padding:13px 20px;font:bold 14px Tahoma,Arial;cursor:pointer;box-shadow:0 8px 25px rgba(0,0,0,.3);white-space:nowrap}
 .ox-msgs{flex:1;overflow-y:auto;padding:12px;background:#f7faff;display:flex;flex-direction:column;gap:8px}
 .ox-m{max-width:85%;padding:10px 12px;border-radius:12px;font-size:13px;line-height:1.5}
 .ox-b{background:#fff;border:1px solid #e2e8f0;align-self:flex-start}
