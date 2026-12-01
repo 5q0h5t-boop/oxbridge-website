@@ -103,7 +103,10 @@ footer{background:#0b1941;color:#cbd8f3;padding:28px 0}.foot{display:flex;justif
 <textarea id="message" required rows="4" placeholder="اكتب رسالتك هنا"></textarea>
 <button class="btn primary" type="submit" data-ar="إرسال عبر واتساب" data-en="Send via WhatsApp">إرسال عبر واتساب</button>
 </form>
-</div>
+const yearElement = document.getElementById('year');
+if (yearElement) {
+    yearElement.textContent = new Date().getFullYear();
+}
 </div>
 </div></section>
 
