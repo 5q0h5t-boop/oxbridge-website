@@ -10,6 +10,7 @@ app.use(express.static(__dirname));
 
 const port = Number(process.env.PORT || 3000);
 const apiKey = process.env.GEMINI_API_KEY;
+const models = ["gemini-2.5-flash-lite", "gemini-3.8-flash"];
 
 const hits = new Map();
 app.use("/api", (req, res, next) => {
@@ -32,8 +33,6 @@ const companyInstructions = `
 - لا تطلب كلمات مرور أو بيانات بطاقات أو معلومات حساسة غير لازمة.
 - لا تدّع أنك موظف بشري. أنت المساعد الافتراضي للشركة.
 `;
-
-const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 app.post("/api/chat", async (req, res) => {
   try {
@@ -61,40 +60,28 @@ app.post("/api/chat", async (req, res) => {
     const systemText = companyInstructions + (language === "en" ? "\nReply in English unless the customer switches language." : "\nأجب بالعربية ما لم يغيّر العميل لغته.");
     const host = ["generativelanguage", "googleapis", "com"].join(".");
 
-    // جلب الموديلات المتاحة في حسابك تلقائياً
-    const listRes = await fetch("https://" + host + "/v1beta/models?key=" + apiKey);
-    const listData = await listRes.json();
-    const availableModels = (listData.models || [])
-      .filter(m => (m.supportedGenerationMethods || []).includes("generateContent"))
-      .map(m => m.name.replace("models/", ""));
-
-    const targetModels = availableModels.length ? availableModels : ["gemini-3.8-flash"];
-
     let lastError = null;
-    for (const m of targetModels) {
-      for (let attempt = 0; attempt < 2; attempt++) {
-        const url = "https://" + host + "/v1beta/models/" + m + ":generateContent?key=" + apiKey;
-        const apiRes = await fetch(url, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            systemInstruction: { parts: [{ text: systemText }] },
-            contents,
-            generationConfig: { maxOutputTokens: 500 }
-          })
-        });
+    for (const m of models) {
+      const url = "https://" + host + "/v1beta/models/" + m + ":generateContent?key=" + apiKey;
+      const apiRes = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: systemText }] },
+          contents,
+          generationConfig: { maxOutputTokens: 500 }
+        })
+      });
 
-        const data = await apiRes.json();
-        if (apiRes.ok) {
-          const candidate = data.candidates && data.candidates.at(0);
-          const part = candidate && candidate.content && candidate.content.parts && candidate.content.parts.at(0);
-          const reply = part && part.text;
-          return res.json({ reply: reply || "عذراً، لم أتمكن من إعداد رد الآن." });
-        }
-        lastError = data;
-        if (apiRes.status === 503) await sleep(1500);
-        else break;
+      const data = await apiRes.json();
+      if (apiRes.ok) {
+        const candidate = data.candidates && data.candidates.at(0);
+        const part = candidate && candidate.content && candidate.content.parts && candidate.content.parts.at(0);
+        const reply = part && part.text;
+        return res.json({ reply: reply || "عذراً، لم أتمكن من إعداد رد الآن." });
       }
+      lastError = data;
+      console.error("Model failed:", m, data?.error?.message);
     }
 
     return res.status(500).json({ error: "خطأ Gemini: " + (lastError?.error?.message || "فشل الاتصال") });
