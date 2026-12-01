@@ -12,7 +12,6 @@ const port = Number(process.env.PORT || 3000);
 const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
 const apiKey = process.env.GEMINI_API_KEY;
 
-// Basic in-memory rate limit: 20 requests per IP per 10 minutes.
 const hits = new Map();
 app.use("/api", (req, res, next) => {
   const key = req.ip || "unknown";
@@ -37,7 +36,7 @@ const companyInstructions = `
 
 app.post("/api/chat", async (req, res) => {
   try {
-    if (!apiKey) return res.status(503).json({ error: "المساعد غير مفعّل بعد. أضف GEMINI_API_KEY إلى إعدادات البيئة ثم أعد تشغيل الموقع." });
+    if (!apiKey) return res.status(503).json({ error: "مفتاح GEMINI_API_KEY غير مضاف في Render." });
     const { message, history = [], language = "ar" } = req.body || {};
     if (typeof message !== "string" || !message.trim() || message.length > 2000) {
       return res.status(400).json({ error: "الرسالة غير صالحة أو طويلة جداً." });
@@ -76,19 +75,20 @@ app.post("/api/chat", async (req, res) => {
     const data = await apiRes.json();
     if (!apiRes.ok) {
       console.error("Gemini API error:", data);
-      throw new Error(data?.error?.message || "Gemini API failed");
+      return res.status(500).json({ error: "خطأ Gemini: " + (data?.error?.message || "فشل الاتصال") });
     }
 
-    const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+    const candidate = data.candidates && data.candidates.at(0);
+    const part = candidate && candidate.content && candidate.content.parts && candidate.content.parts.at(0);
+    const reply = part && part.text;
     res.json({ reply: reply || "عذراً، لم أتمكن من إعداد رد الآن. يرجى التواصل مع الشركة." });
   } catch (error) {
     console.error("OXBRIDGE AI error:", error?.message || error);
-    res.status(500).json({ error: "حدث خطأ أثناء إعداد الرد. حاول مرة أخرى." });
+    res.status(500).json({ error: "حدث خطأ: " + (error?.message || "خطأ غير معروف") });
   }
 });
 
 app.get("/api/health", (_req, res) => res.json({ ok: true, aiConfigured: Boolean(apiKey) }));
 app.listen(port, () => {
   console.log(`OXBRIDGE website running at http://localhost:${port}`);
-  if (!apiKey) console.log("Add GEMINI_API_KEY to enable the real AI assistant.");
 });
