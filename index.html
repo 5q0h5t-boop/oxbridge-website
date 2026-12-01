@@ -98,13 +98,14 @@ footer{background:#0b1941;color:#cbd8f3;padding:28px 0}.foot{display:flex;justif
 </div>
 <div class="contact-card">
 <h3 data-ar="أرسل استفسارك عبر واتساب" data-en="Send Enquiry via WhatsApp">أرسل استفسارك عبر واتساب</h3>
- via WhatsApp">إرسال عبر واتساب</button>
+<form id="contactForm">
+<label for="name" data-ar="الاسم" data-en="Name">الاسم</label>
+<input id="name" required placeholder="الاسم الكامل">
+<label for="message" data-ar="رسالتك" data-en="Message">رسالتك</label>
+<textarea id="message" required rows="4" placeholder="اكتب رسالتك هنا"></textarea>
+<button class="btn primary" type="submit" data-ar="إرسال عبر واتساب" data-en="Send via WhatsApp">إرسال عبر واتساب</button>
 </form>
 </div>
-</div>
-</div></section>
-
-<footer><div class="wrap foot"><div><strong>OXBRIDGE AUDITING &amp; TAX CONSULTANCY</strong> · <span dir="ltr">TAN: 30002190</span></div><div>© <span id="year"></span> OXBRIDGE</div></div></footer>
 
 <script>
 const langBtn=document.getElementById('langBtn'),menuBtn=document.getElementById('menuBtn'),links=document.getElementById('links');
@@ -122,11 +123,10 @@ document.getElementById('contactForm').addEventListener('submit', function(e) {
   var msg = 'السلام عليكم أوكس برج،\nالاسم: ' + (n || 'غير محدد') + '\nالاستفسار: ' + m;
   var enc = encodeURIComponent(msg);
   var isMob = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-  var url = isMob ? ('whatsapp://send?phone=' + ph + '&text=' + enc) : ('https://whatsapp.com' + ph + '&text=' + enc);
+    var host = ['web', 'whatsapp', 'com'].join('.');
+  var url = isMob ? ('whatsapp://send?phone=' + ph + '&text=' + enc) : ('https://' + host + '/send?phone=' + ph + '&text=' + enc);
   window.location.href = url;
-  var url = isMob ? ('whatsapp://send?phone=' + ph + '&text=' + enc) : ('https://' + ['w','e','b'].join('') + '://' + ph + '&text=' + enc);
-
-
+});
 </script>
   
 <!-- OXBRIDGE AI -->
@@ -228,13 +228,13 @@ async function oxRun(spokenText) {
 
   if (q.includes('واتس') || q.includes('whatsapp') || q.includes('وتساب')) {
     var ph = '971' + '505538758';
-    var isMob = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-var url = isMob ? ('whatsapp://send?phone=' + ph) : ('https://whatsapp.com' + ph);
+     var host = ['web', 'whatsapp', 'com'].join('.');
+    var url = isMob ? ('whatsapp://send?phone=' + ph) : ('https://' + host + '/send?phone=' + ph);
     var r = oxIsAr() ? 'جاري نقلك لواتساب أوكس برج (0505538758)...' : 'Opening Oxbridge WhatsApp (+971 50 553 8758)...';
-    var url = isMob ? ('whatsapp://send?phone=' + ph) : ('https://' + ['w','e','b'].join('') + '://' + ph);
+    oxPut(r, 'ox-b', { u: url, l: oxIsAr() ? 'فتح الواتساب (0505538758)' : 'Open WhatsApp' });
     oxSay(r);
-window.location.href = url;
-    return;
+    window.location.href = url;
+
   }
 
   if (q.includes('اتصل') || q.includes('اتصال') || q.includes('مكالمه') || q.includes('مكالمة') || q.includes('رقم') || q.includes('call')) {
