@@ -248,16 +248,3 @@ if(SpeechRec){
 </script>
 </body>
 </html>
-const SpeechRec=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(SpeechRec){
-  const rec=new SpeechRec();
-  rec.onstart=()=>{oxMic.classList.add('rec');oxSt.textContent=oxIsAr()?'تحدث الآن...':'Speak now...'};
-  rec.onend=()=>{oxMic.classList.remove('rec');oxSt.textContent=oxIsAr()?'جاهز للاستماع أو الكتابة':'Ready'};
-  rec.onerror=e=>{oxMic.classList.remove('rec');oxSt.textContent=(oxIsAr()?'تنبيه: ':'Alert: ')+e.error};
-  rec.onresult=e=>{const l=e.results.item(0);if(l&&l.item(0))oxRun(l.item(0).transcript)};
-  oxMic.onclick=()=>{if('speechSynthesis'in window)window.speechSynthesis.cancel();rec.lang=oxIsAr()?'ar-AE':'en-US';try{rec.start()}catch(x){}};
-}
-</script>
-</body>
-</html>
-
