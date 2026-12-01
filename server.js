@@ -9,8 +9,8 @@ app.use(express.json({ limit: "20kb" }));
 app.use(express.static(__dirname));
 
 const port = Number(process.env.PORT || 3000);
-const model = process.env.GEMINI_MODEL || "gemini-3.8-flash";
 const apiKey = process.env.GEMINI_API_KEY;
+const models = ["gemini-3.8-flash-lite", "gemini-3.8-flash", "gemini-3.0-flash"];
 
 const hits = new Map();
 app.use("/api", (req, res, next) => {
@@ -36,7 +36,7 @@ const companyInstructions = `
 
 app.post("/api/chat", async (req, res) => {
   try {
-    if (!apiKey) return res.status(503).json({ error: "مفتاح GEMINI_API_KEY غير مضاف في Render." });
+    if (!apiKey) return res.status(503).json({ error: "مفتاح GEMINI_API_KEY غير مضاف." });
     const { message, history = [], language = "ar" } = req.body || {};
     if (typeof message !== "string" || !message.trim() || message.length > 2000) {
       return res.status(400).json({ error: "الرسالة غير صالحة أو طويلة جداً." });
@@ -58,30 +58,33 @@ app.post("/api/chat", async (req, res) => {
     ];
 
     const systemText = companyInstructions + (language === "en" ? "\nReply in English unless the customer switches language." : "\nأجب بالعربية ما لم يغيّر العميل لغته.");
-
     const host = ["generativelanguage", "googleapis", "com"].join(".");
-    const url = "https://" + host + "/v1beta/models/" + model + ":generateContent?key=" + apiKey;
 
-    const apiRes = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: systemText }] },
-        contents,
-        generationConfig: { maxOutputTokens: 500 }
-      })
-    });
+    let lastError = null;
+    for (const m of models) {
+      const url = "https://" + host + "/v1beta/models/" + m + ":generateContent?key=" + apiKey;
+      const apiRes = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: systemText }] },
+          contents,
+          generationConfig: { maxOutputTokens: 500 }
+        })
+      });
 
-    const data = await apiRes.json();
-    if (!apiRes.ok) {
-      console.error("Gemini API error:", data);
-      return res.status(500).json({ error: "خطأ Gemini: " + (data?.error?.message || "فشل الاتصال") });
+      const data = await apiRes.json();
+      if (apiRes.ok) {
+        const candidate = data.candidates && data.candidates.at(0);
+        const part = candidate && candidate.content && candidate.content.parts && candidate.content.parts.at(0);
+        const reply = part && part.text;
+        return res.json({ reply: reply || "عذراً، لم أتمكن من إعداد رد الآن." });
+      }
+      lastError = data;
+      console.error("Model failed:", m, data?.error?.message);
     }
 
-    const candidate = data.candidates && data.candidates.at(0);
-    const part = candidate && candidate.content && candidate.content.parts && candidate.content.parts.at(0);
-    const reply = part && part.text;
-    res.json({ reply: reply || "عذراً، لم أتمكن من إعداد رد الآن. يرجى التواصل مع الشركة." });
+    return res.status(500).json({ error: "خطأ Gemini: " + (lastError?.error?.message || "فشل الاتصال") });
   } catch (error) {
     console.error("OXBRIDGE AI error:", error?.message || error);
     res.status(500).json({ error: "حدث خطأ: " + (error?.message || "خطأ غير معروف") });
