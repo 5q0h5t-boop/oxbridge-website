@@ -114,7 +114,7 @@ langBtn.onclick=()=>{lang=lang==='ar'?'en':'ar';document.documentElement.lang=la
 menuBtn.onclick=()=>links.classList.toggle('open');
 links.querySelectorAll('a').forEach(a=>a.onclick=()=>links.classList.remove('open'));
 document.getElementById('year').textContent=new Date().getFullYear();
-document.getElementById('contactForm').onsubmit=e=>{e.preventDefault();const n=document.getElementById('name').value.trim(),m=document.getElementById('message').value.trim();if(!m)return;const t=lang==='ar'?`السلام عليكم،\nالاسم: ${n||'غير محدد'}\nالاستفسار: ${m}`:`Hello Oxbridge,\nName: ${n||'N/A'}\nEnquiry: ${m}`;window.open('https://wa.me?text='+encodeURIComponent(t),'_blank')};
+document.getElementById('contactForm').onsubmit=e=>{e.preventDefault();const n=document.getElementById('name').value.trim(),m=document.getElementById('message').value.trim();if(!m)return;const t=lang==='ar'?`السلام عليكم أوكس برج،\nالاسم: ${n||'غير محدد'}\nالاستفسار: ${m}`:`Hello Oxbridge,\nName: ${n||'N/A'}\nEnquiry: ${m}`;window.location.href='https://whatsapp.com};
 </script>
   
 <!-- OXBRIDGE AI -->
@@ -217,7 +217,7 @@ async function oxRun(spokenText) {
   const q = t.toLowerCase().replace(/\s+/g, '');
 
   if (q.includes('واتس') || q.includes('whatsapp') || q.includes('وتساب')) {
-    const u = 'https://wa.me';
+        const u = 'https://whatsapp.com';
     const r = oxIsAr() ? 'جاري نقلك للواتساب الآن...' : 'Opening WhatsApp now...';
     oxPut(r, 'ox-b', { u: u, t: '_blank', l: oxIsAr() ? 'اضغط هنا لفتح الواتساب' : 'Open WhatsApp' });
     oxSay(r);
