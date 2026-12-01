@@ -59,7 +59,8 @@ app.post("/api/chat", async (req, res) => {
 
     const systemText = companyInstructions + (language === "en" ? "\nReply in English unless the customer switches language." : "\nأجب بالعربية ما لم يغيّر العميل لغته.");
 
-    const url = "https://googleapis.com" + model + ":generateContent?key=" + apiKey;
+    const host = ["generativelanguage", "googleapis", "com"].join(".");
+    const url = "https://" + host + "/v1beta/models/" + model + ":generateContent?key=" + apiKey;
 
     const apiRes = await fetch(url, {
       method: "POST",
