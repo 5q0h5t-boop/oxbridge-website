@@ -1,6 +1,5 @@
 import "dotenv/config";
 import express from "express";
-import OpenAI from "openai";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -10,9 +9,8 @@ app.use(express.json({ limit: "20kb" }));
 app.use(express.static(__dirname));
 
 const port = Number(process.env.PORT || 3000);
-const model = process.env.OPENAI_MODEL || "gpt-5.5";
-const apiKey = process.env.OPENAI_API_KEY;
-const client = apiKey ? new OpenAI({ apiKey }) : null;
+const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+const apiKey = process.env.GEMINI_API_KEY;
 
 // Basic in-memory rate limit: 20 requests per IP per 10 minutes.
 const hits = new Map();
@@ -39,33 +37,58 @@ const companyInstructions = `
 
 app.post("/api/chat", async (req, res) => {
   try {
-    if (!client) return res.status(503).json({ error: "المساعد غير مفعّل بعد. أضف OPENAI_API_KEY إلى ملف .env ثم أعد تشغيل الموقع." });
+    if (!apiKey) return res.status(503).json({ error: "المساعد غير مفعّل بعد. أضف GEMINI_API_KEY إلى إعدادات البيئة ثم أعد تشغيل الموقع." });
     const { message, history = [], language = "ar" } = req.body || {};
     if (typeof message !== "string" || !message.trim() || message.length > 2000) {
       return res.status(400).json({ error: "الرسالة غير صالحة أو طويلة جداً." });
     }
+
     const safeHistory = Array.isArray(history)
       ? history.slice(-10).filter(x =>
           x && ["user", "assistant"].includes(x.role) &&
           typeof x.content === "string" && x.content.length <= 2000
-        ).map(x => ({ role: x.role, content: x.content }))
+        ).map(x => ({
+          role: x.role === "assistant" ? "model" : "user",
+          parts: [{ text: x.content }]
+        }))
       : [];
 
-    const response = await client.responses.create({
-      model,
-      instructions: companyInstructions + (language === "en" ? "\nReply in English unless the customer switches language." : "\nأجب بالعربية ما لم يغيّر العميل لغته."),
-      input: [...safeHistory, { role: "user", content: message.trim() }],
-      max_output_tokens: 500
-    });
-    res.json({ reply: response.output_text || "عذراً، لم أتمكن من إعداد رد الآن. يرجى التواصل مع الشركة." });
+    const contents = [
+      ...safeHistory,
+      { role: "user", parts: [{ text: message.trim() }] }
+    ];
+
+    const systemText = companyInstructions + (language === "en" ? "\nReply in English unless the customer switches language." : "\nأجب بالعربية ما لم يغيّر العميل لغته.");
+
+    const apiRes = await fetch(
+      `https://googleapis.com{model}:generateContent?key=${apiKey}`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: systemText }] },
+          contents,
+          generationConfig: { maxOutputTokens: 500 }
+        })
+      }
+    );
+
+    const data = await apiRes.json();
+    if (!apiRes.ok) {
+      console.error("Gemini API error:", data);
+      throw new Error(data?.error?.message || "Gemini API failed");
+    }
+
+    const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+    res.json({ reply: reply || "عذراً، لم أتمكن من إعداد رد الآن. يرجى التواصل مع الشركة." });
   } catch (error) {
     console.error("OXBRIDGE AI error:", error?.message || error);
     res.status(500).json({ error: "حدث خطأ أثناء إعداد الرد. حاول مرة أخرى." });
   }
 });
 
-app.get("/api/health", (_req, res) => res.json({ ok: true, aiConfigured: Boolean(client) }));
+app.get("/api/health", (_req, res) => res.json({ ok: true, aiConfigured: Boolean(apiKey) }));
 app.listen(port, () => {
   console.log(`OXBRIDGE website running at http://localhost:${port}`);
-  if (!client) console.log("Add OPENAI_API_KEY to .env to enable the real AI assistant.");
+  if (!apiKey) console.log("Add GEMINI_API_KEY to enable the real AI assistant.");
 });
