@@ -59,18 +59,17 @@ app.post("/api/chat", async (req, res) => {
 
     const systemText = companyInstructions + (language === "en" ? "\nReply in English unless the customer switches language." : "\nأجب بالعربية ما لم يغيّر العميل لغته.");
 
-    const apiRes = await fetch(
-      `https://googleapis.com{model}:generateContent?key=${apiKey}`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: systemText }] },
-          contents,
-          generationConfig: { maxOutputTokens: 500 }
-        })
-      }
-    );
+    const url = "https://googleapis.com" + model + ":generateContent?key=" + apiKey;
+
+    const apiRes = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: systemText }] },
+        contents,
+        generationConfig: { maxOutputTokens: 500 }
+      })
+    });
 
     const data = await apiRes.json();
     if (!apiRes.ok) {
