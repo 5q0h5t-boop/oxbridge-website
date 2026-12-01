@@ -105,15 +105,8 @@ footer{background:#0b1941;color:#cbd8f3;padding:28px 0}.foot{display:flex;justif
 </form>
 </div>
 </div>
+</div></section>
 
-
-<button class="btn primary" type="submit" data-ar="إرسال عبر واتساب" data-en="Send via WhatsApp">إرسال عبر واتساب</button>
-</form>
-</div>
-
-<script>
-const langBtn=document.getElementById('langBtn'),menuBtn=document.getElementById('menuBtn'),links=document.getElementById('links');
-let lang='ar';
 langBtn.onclick=()=>{lang=lang==='ar'?'en':'ar';document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.querySelectorAll('[data-ar][data-en]').forEach(el=>{el.innerHTML=el.dataset[lang]});langBtn.textContent=lang==='ar'?'English':'العربية';document.getElementById('name').placeholder=lang==='ar'?'الاسم الكامل':'Full name';document.getElementById('message').placeholder=lang==='ar'?'اكتب رسالتك هنا':'Write your message here'};
 menuBtn.onclick=()=>links.classList.toggle('open');
 links.querySelectorAll('a').forEach(a=>a.onclick=()=>links.classList.remove('open'));
@@ -234,14 +227,16 @@ async function oxRun(spokenText) {
     var ph = '971' + '505538758';
      var host = ['web', 'whatsapp', 'com'].join('.');
     var url = isMob ? ('whatsapp://send?phone=' + ph) : ('https://' + host + '/send?phone=' + ph);
+       var ph = '971' + '505538758';
+    var isMob = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+    var host = ['web', 'whatsapp', 'com'].join('.');
+    var url = isMob ? ('whatsapp://send?phone=' + ph) : ('https://' + host + '/send?phone=' + ph);
     var r = oxIsAr() ? 'جاري نقلك لواتساب أوكس برج (0505538758)...' : 'Opening Oxbridge WhatsApp (+971 50 553 8758)...';
     oxPut(r, 'ox-b', { u: url, l: oxIsAr() ? 'فتح الواتساب (0505538758)' : 'Open WhatsApp' });
     oxSay(r);
     window.location.href = url;
+    return;
 
-  }
-
-  if (q.includes('اتصل') || q.includes('اتصال') || q.includes('مكالمه') || q.includes('مكالمة') || q.includes('رقم') || q.includes('call')) {
     var u = 'tel:+971505538758';
     var r = oxIsAr() ? 'جاري الاتصال بالشركة (0505538758)...' : 'Calling Oxbridge (+971 50 553 8758)...';
     oxPut(r, 'ox-b', { u: u, l: '+971 50 553 8758' });
