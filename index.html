@@ -80,7 +80,7 @@ footer{background:#0b1941;color:#cbd8f3;padding:28px 0}.foot{display:flex;justif
 <section id="contact"><div class="wrap">
 <div class="section-head"><div class="kicker" data-ar="تواصل معنا" data-en="CONTACT US">تواصل معنا</div><h2 data-ar="معلومات التواصل والاستفسار" data-en="Contact Information &amp; Enquiry">معلومات التواصل والاستفسار</h2></div>
 <div class="contact-grid">
-<div class="contact-card">
+<div class="contact-line"><b data-ar="الهاتف والواتساب" data-en="Phone &amp; WhatsApp">الهاتف والواتساب</b><div class="phones" dir="ltr"><a href="https://wa.me" target="_blank">+971 55 888 6816</a><a href="https://wa.me" target="_blank">+971 50 553 8758</a><a href="tel:+97137629990">+971 3 762 9990</a></div></div>
 <h3 data-ar="بيانات الشركة" data-en="Company Details">بيانات الشركة</h3>
 <div class="contact-line"><b data-ar="العنوان" data-en="Address">العنوان</b><span data-ar="مبنى رقم 58، الطابق M2، مكتب رقم 203، مبنى موزان - مقابل مستشفى برجيل، شارع خليفة - العين" data-en="Building No. 58, Office 203, M2, Mauzan Building - Opposite Burjeel Hospital, Khalifa Street - Al Ain">مبنى رقم 58، الطابق M2، مكتب رقم 203، مبنى موزان - مقابل مستشفى برجيل، شارع خليفة - العين</span></div>
 <div class="contact-line"><b data-ar="الهاتف والواتساب" data-en="Phone &amp; WhatsApp">الهاتف والواتساب</b><div class="phones" dir="ltr"><a href="https://wa.me" target="_blank">+971 55 888 6816</a><a href="https://wa.me" target="_blank">+971 50 553 8758</a><a href="tel:+97137629990">+971 3 762 9990</a></div></div>
@@ -96,21 +96,59 @@ footer{background:#0b1941;color:#cbd8f3;padding:28px 0}.foot{display:flex;justif
 <textarea id="message" required rows="4" placeholder="اكتب رسالتك هنا"></textarea>
 <button class="btn primary" type="submit" data-ar="إرسال عبر واتساب" data-en="Send via WhatsApp">إرسال عبر واتساب</button>
 </form>
-</div>
-</div>
-</div></section>
 <footer><div class="wrap foot">
 <span data-ar="© أوكس برج لتدقيق الحسابات والاستشارات الضريبية" data-en="© OXBRIDGE Auditing &amp; Tax Consultancy">© أوكس برج لتدقيق الحسابات والاستشارات الضريبية</span>
 <span dir="ltr">TAN: 30002190</span>
 </div></footer>
 
 <script>
-let lang='ar';const langBtn=document.getElementById('langBtn'),menuBtn=document.getElementById('menuBtn'),links=document.getElementById('links');
-langBtn.onclick=()=>{lang=lang==='ar'?'en':'ar';document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.querySelectorAll('[data-ar][data-en]').forEach(el=>el.innerHTML=el.dataset[lang]);langBtn.textContent=lang==='ar'?'English':'العربية';document.getElementById('name').placeholder=lang==='ar'?'الاسم الكامل':'Full Name';document.getElementById('message').placeholder=lang==='ar'?'اكتب رسالتك هنا':'Write your message here'};
-menuBtn.onclick=()=>links.classList.toggle('open');
-links.querySelectorAll('a').forEach(a=>a.onclick=()=>links.classList.remove('open'));
-document.getElementById('contactForm').addEventListener('submit',function(e){e.preventDefault();const n=document.getElementById('name').value.trim(),m=document.getElementById('message').value.trim();if(!n||!m)return;window.open('https://wa.me((lang==='ar'?'السلام عليكم أوكس برج،\nالاسم: ':'Hello Oxbridge,\nName: ')+n+'\n'+m),'_blank')});
+let lang = 'ar';
+const langBtn = document.getElementById('langBtn');
+const menuBtn = document.getElementById('menuBtn');
+const links = document.getElementById('links');
+
+if (langBtn) {
+  langBtn.addEventListener('click', function() {
+    lang = (lang === 'ar') ? 'en' : 'ar';
+    document.documentElement.lang = lang;
+    document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-ar][data-en]').forEach(function(el) {
+      el.innerHTML = el.dataset[lang];
+    });
+    langBtn.textContent = (lang === 'ar') ? 'English' : 'العربية';
+    const nameIn = document.getElementById('name');
+    const msgIn = document.getElementById('message');
+    if (nameIn) nameIn.placeholder = (lang === 'ar') ? 'الاسم الكامل' : 'Full Name';
+    if (msgIn) msgIn.placeholder = (lang === 'ar') ? 'اكتب رسالتك هنا' : 'Write your message here';
+  });
+}
+
+if (menuBtn && links) {
+  menuBtn.addEventListener('click', function() {
+    links.classList.toggle('open');
+  });
+  links.querySelectorAll('a').forEach(function(a) {
+    a.addEventListener('click', function() {
+      links.classList.remove('open');
+    });
+  });
+}
+
+const cForm = document.getElementById('contactForm');
+if (cForm) {
+  cForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const n = document.getElementById('name').value.trim();
+    const m = document.getElementById('message').value.trim();
+    if (!n || !m) return;
+    const prefix = (lang === 'ar') ? 'السلام عليكم أوكس برج،\nالاسم: ' : 'Hello Oxbridge,\nName: ';
+    const fullText = prefix + n + '\n' + m;
+    const waLink = 'https://wa.me' + '971505538758' + '?text=' + encodeURIComponent(fullText);
+    window.open(waLink, '_blank');
+  });
+}
 </script>
+
 <!-- OXBRIDGE AI -->
 <style>
 #ox-btn{position:fixed;bottom:20px;left:20px;z-index:99998;background:#10245a;color:#fff;border:0;border-radius:50px;padding:13px 20px;font:bold 14px Tahoma,Arial;cursor:pointer;box-shadow:0 8px 25px rgba(0,0,0,.3);white-space:nowrap}
@@ -151,25 +189,128 @@ document.getElementById('contactForm').addEventListener('submit',function(e){e.p
     <button id="ox-go" type="button">إرسال</button>
   </div>
 </div>
+
 <script>
-const oxMsgs=document.getElementById('ox-msgs'),oxInp=document.getElementById('ox-in'),oxGo=document.getElementById('ox-go'),oxMic=document.getElementById('ox-mic'),oxSt=document.getElementById('ox-st'),oxSnd=document.getElementById('ox-snd');
-let oxVoice=true,oxHist=[];
-function oxIsAr(){return document.documentElement.lang!=='en'}
-oxSnd.addEventListener('click',function(){oxVoice=!oxVoice;oxSnd.textContent=oxVoice?'🔊':'🔇';if(!oxVoice&&'speechSynthesis'in window)window.speechSynthesis.cancel()});
-function oxSay(text){if(!oxVoice||!('speechSynthesis'in window))return;try{window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=oxIsAr()?'ar-AE':'en-US';window.speechSynthesis.speak(u)}catch(e){}}
-function oxPut(text,cls,btn){const d=document.createElement('div');d.className='ox-m '+cls;d.textContent=text;if(btn){const a=document.createElement('a');a.className='ox-act';a.href=btn.u;a.target='_blank';a.textContent=btn.l;d.appendChild(document.createElement('br'));d.appendChild(a)}oxMsgs.appendChild(d);oxMsgs.scrollTop=oxMsgs.scrollHeight;return d}
-async function oxRun(spokenText){
-  const t=(typeof spokenText==='string'?spokenText:oxInp.value).trim();if(!t)return;oxInp.value='';oxPut(t,'ox-u');const q=t.toLowerCase().replace(/\s+/g,'');
-  if(q.includes('واتس')||q.includes('whatsapp')||q.includes('وتساب')){const url='https://wa.me نقلك لواتساب أوكس برج (0505538758)...':'Opening Oxbridge WhatsApp (+971 50 553 8758)...';oxPut(r,'ox-b',{u:url,l:oxIsAr()?'فتح الواتساب (0505538758)':'Open WhatsApp'});oxSay(r);window.open(url,'_blank');return}
-  if(q.includes('اتصل')||q.includes('اتصال')||q.includes('رقم')||q.includes('call')||q.includes('phone')){const u='tel:+971505538758',r=oxIsAr()?'جاري الاتصال بالشركة (0505538758)...':'Calling Oxbridge (+971 50 553 8758)...';oxPut(r,'ox-b',{u:u,l:'+971 50 553 8758'});oxSay(r);window.location.href=u;return}
-  if(q.includes('موقع')||q.includes('عنوان')||q.includes('وين')||q.includes('location')){const r=oxIsAr()?'العين، شارع خليفة، مبنى موزان 58، الطابق M2، مكتب 203 - مقابل مستشفى برجيل.':'Al Ain, Khalifa St, Mauzan Bldg 58, M2, Office 203 - Opposite Burjeel Hospital.';oxPut(r,'ox-b',{u:'#contact',l:oxIsAr()?'الانتقال لقسم التواصل':'Contact'});oxSay(r);return}
-  const w=oxPut(oxIsAr()?'جاري الرد...':'Thinking...','ox-b');
-  try{const res=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:t,history:oxHist.slice(-6),language:oxIsAr()?'ar':'en'})});const d=await res.json();if(!res.ok)throw new Error('err');w.textContent=d.reply;oxSay(d.reply);oxHist.push({role:'user',content:t},{role:'assistant',content:d.reply})}catch(e){const err=oxIsAr()?'تواصل معنا مباشرة عبر الواتساب (0505538758) أو الاتصال الهاتفي!':'Contact us directly via WhatsApp or phone!';w.textContent=err;oxSay(err)}
+const oxMsgs = document.getElementById('ox-msgs');
+const oxInp = document.getElementById('ox-in');
+const oxGo = document.getElementById('ox-go');
+const oxMic = document.getElementById('ox-mic');
+const oxSt = document.getElementById('ox-st');
+const oxSnd = document.getElementById('ox-snd');
+let oxVoice = true;
+let oxHist = [];
+
+function oxIsAr() {
+  return document.documentElement.lang !== 'en';
 }
-oxGo.addEventListener('click',function(){oxRun()});
-oxInp.addEventListener('keypress',function(e){if(e.key==='Enter'){e.preventDefault();oxRun()}});
-const SpeechRec=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(SpeechRec){const rec=new SpeechRec();rec.onstart=function(){oxMic.classList.add('rec');oxSt.textContent=oxIsAr()?'تحدث الآن...':'Speak now...'};rec.onend=function(){oxMic.classList.remove('rec');oxSt.textContent=oxIsAr()?'جاهز للاستماع أو الكتابة':'Ready'};rec.onerror=function(e){oxMic.classList.remove('rec');oxSt.textContent=(oxIsAr()?'تنبيه: ':'Alert: ')+e.error};rec.onresult=function(e){const list=e.results.item(0);if(list&&list.item(0))oxRun(list.item(0).transcript)};oxMic.addEventListener('click',function(){if('speechSynthesis'in window)window.speechSynthesis.cancel();rec.lang=oxIsAr()?'ar-AE':'en-US';try{rec.start()}catch(err){}})}
+
+oxSnd.addEventListener('click', function() {
+  oxVoice = !oxVoice;
+  oxSnd.textContent = oxVoice ? '🔊' : '🔇';
+  if (!oxVoice && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+});
+
+function oxSay(text) {
+  if (!oxVoice || !('speechSynthesis' in window)) return;
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = oxIsAr() ? 'ar-AE' : 'en-US';
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+function oxPut(text, cls, btn) {
+  const d = document.createElement('div');
+  d.className = 'ox-m ' + cls;
+  d.textContent = text;
+  if (btn) {
+    const a = document.createElement('a');
+    a.className = 'ox-act';
+    a.href = btn.u;
+    if (btn.u.startsWith('http')) a.target = '_blank';
+    a.textContent = btn.l;
+    d.appendChild(document.createElement('br'));
+    d.appendChild(a);
+  }
+  oxMsgs.appendChild(d);
+  oxMsgs.scrollTop = oxMsgs.scrollHeight;
+  return d;
+}
+
+async function oxRun(spokenText) {
+  const t = (typeof spokenText === 'string' ? spokenText : oxInp.value).trim();
+  if (!t) return;
+  oxInp.value = '';
+  oxPut(t, 'ox-u');
+  const q = t.toLowerCase().replace(/\s+/g, '');
+
+  if (q.includes('واتس') || q.includes('whatsapp') || q.includes('وتساب')) {
+    const url = 'https://wa.me' + '971505538758';
+    const r = oxIsAr() ? 'جاري نقلك لواتساب أوكس برج (0505538758)...' : 'Opening Oxbridge WhatsApp (+971 50 553 8758)...';
+    oxPut(r, 'ox-b', { u: url, l: oxIsAr() ? 'فتح الواتساب (0505538758)' : 'Open WhatsApp' });
+    oxSay(r);
+    window.open(url, '_blank');
+    return;
+  }
+
+  if (q.includes('اتصل') || q.includes('اتصال') || q.includes('رقم') || q.includes('call') || q.includes('phone')) {
+    const u = 'tel:+971505538758';
+    const r = oxIsAr() ? 'جاري الاتصال بالشركة (0505538758)...' : 'Calling Oxbridge (+971 50 553 8758)...';
+    oxPut(r, 'ox-b', { u: u, l: oxIsAr() ? 'اضغط للاتصال: 0505538758' : 'Call: +971 50 553 8758' });
+    oxSay(r);
+    window.location.href = u;
+    return;
+  }
+
+  if (q.includes('موقع') || q.includes('عنوان') || q.includes('وين') || q.includes('location')) {
+    const r = oxIsAr() ? 'العين، شارع خليفة، مبنى موزان 58، الطابق M2، مكتب 203 - مقابل مستشفى برجيل.' : 'Al Ain, Khalifa St, Mauzan Bldg 58, M2, Office 203 - Opposite Burjeel Hospital.';
+    oxPut(r, 'ox-b', { u: '#contact', l: oxIsAr() ? 'الانتقال لقسم التواصل' : 'Contact' });
+    oxSay(r);
+    return;
+  }
+
+  const w = oxPut(oxIsAr() ? 'جاري الرد...' : 'Thinking...', 'ox-b');
+  try {
+    const res = await fetch('/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: t, history: oxHist.slice(-6), language: oxIsAr() ? 'ar' : 'en' })
+    });
+    const d = await res.json();
+    if (!res.ok) throw new Error('err');
+    w.textContent = d.reply;
+    oxSay(d.reply);
+    oxHist.push({ role: 'user', content: t }, { role: 'assistant', content: d.reply });
+  } catch (e) {
+    const err = oxIsAr() ? 'تواصل معنا مباشرة عبر الواتساب (0505538758) أو الاتصال الهاتفي!' : 'Contact us directly via WhatsApp or phone!';
+    w.textContent = err;
+    oxSay(err);
+  }
+}
+
+oxGo.addEventListener('click', function() { oxRun(); });
+oxInp.addEventListener('keypress', function(e) {
+  if (e.key === 'Enter') { e.preventDefault(); oxRun(); }
+});
+
+const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (SpeechRec) {
+  const rec = new SpeechRec();
+  rec.onstart = function() { oxMic.classList.add('rec'); oxSt.textContent = oxIsAr() ? 'تحدث الآن...' : 'Speak now...'; };
+  rec.onend = function() { oxMic.classList.remove('rec'); oxSt.textContent = oxIsAr() ? 'جاهز للاستماع أو الكتابة' : 'Ready'; };
+  rec.onerror = function(e) { oxMic.classList.remove('rec'); oxSt.textContent = (oxIsAr() ? 'تنبيه: ' : 'Alert: ') + e.error; };
+  rec.onresult = function(e) {
+    const list = e.results.item(0);
+    if (list && list.item(0)) oxRun(list.item(0).transcript);
+  };
+  oxMic.addEventListener('click', function() {
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    rec.lang = oxIsAr() ? 'ar-AE' : 'en-US';
+    try { rec.start(); } catch (err) {}
+  });
+}
 </script>
 </body>
 </html>
+
