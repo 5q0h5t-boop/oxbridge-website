@@ -146,7 +146,7 @@ if (cForm) {
     if (!n || !m) return;
     const prefix = (lang === 'ar') ? 'السلام عليكم أوكس برج،\nالاسم: ' : 'Hello Oxbridge,\nName: ';
     const fullText = prefix + n + '\n' + m;
-    const waLink = 'https://wa.me' + '971505538758' + '?text=' + encodeURIComponent(fullText);
+   const waLink = 'https://wa.me' + '971505538758' + '?text=' + encodeURIComponent(fullText);
     window.open(waLink, '_blank');
   });
 }
@@ -161,7 +161,7 @@ if (cForm) {
 .ox-msgs{flex:1;overflow-y:auto;padding:12px;background:#f7faff;display:flex;flex-direction:column;gap:8px}
 .ox-m{max-width:85%;padding:10px 12px;border-radius:12px;font-size:13px;line-height:1.5}
 .ox-b{background:#fff;border:1px solid #e2e8f0;align-self:flex-start}
-.ox-u{background:#173b91;color:#fff;align-self:flex-end}
+
 .ox-act{display:inline-block;margin-top:6px;padding:6px 12px;background:#19b9dc;color:#06264c;border-radius:8px;font-weight:bold;text-decoration:none;font-size:12px}
 #ox-st{font-size:11px;color:#52607a;padding:4px 12px;background:#eef5ff}
 .ox-bar{display:flex;gap:6px;padding:8px;border-top:1px solid #e2e8f0;background:#fff}
@@ -236,7 +236,7 @@ function oxPut(text, cls, btn) {
     d.appendChild(document.createElement('br'));
     d.appendChild(a);
   }
-  oxMsgs.appendChild(d);
+ 
   oxMsgs.scrollTop = oxMsgs.scrollHeight;
   return d;
 }
@@ -249,7 +249,7 @@ async function oxRun(spokenText) {
   const q = t.toLowerCase().replace(/\s+/g, '');
 
   if (q.includes('واتس') || q.includes('whatsapp') || q.includes('وتساب')) {
-    const url = 'https://wa.me' + '971505538758';
+   const url = 'https://wa.me' + '971505538758';
     const r = oxIsAr() ? 'جاري نقلك لواتساب أوكس برج (0505538758)...' : 'Opening Oxbridge WhatsApp (+971 50 553 8758)...';
     oxPut(r, 'ox-b', { u: url, l: oxIsAr() ? 'فتح الواتساب (0505538758)' : 'Open WhatsApp' });
     oxSay(r);
