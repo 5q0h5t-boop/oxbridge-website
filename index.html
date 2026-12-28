@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-site-verification" content="8dh_Zp1xOUo4PV9iFgIF4gkAyecVSM4mG9lPScvx534" />
-<title>Oxbridge Auditing & Tax Consultancy Al Ain | أوكس برج لتدقيق الحسابات</title><link rel="icon" type="image/png" href="logo.png">
-
+<title>Oxbridge Auditing & Tax Consultancy Al Ain | أوكس برج لتدقيق الحسابات</title>
+<link rel="icon" type="image/png" href="logo.png">
 <link rel="apple-touch-icon" href="logo.png">
 <meta property="og:site_name" content="أوكس برج لتدقيق الحسابات">
 <script type="application/ld+json" id="site-schema"></script>
@@ -25,43 +25,195 @@ document.getElementById('site-schema').textContent = JSON.stringify({
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Tahoma,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.8}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,92%);margin:auto}
 .topbar{background:var(--navy);color:#eaf4ff;font-size:13px;padding:8px 0}.topbar .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
 .tan{background:#19b9dc26;border:1px solid #19b9dc66;color:#73e5f5;padding:2px 10px;border-radius:6px;font-weight:700}
-header{position:sticky;top:0;z-index:20;background:#ffffffed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.nav{height:80px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;color:var(--navy)}.brand img{width:58px;height:58px;object-fit:contain;border-radius:10px}.brand small{display:block;color:var(--muted);font-size:10px}.links{display:flex;align-items:center;gap:22px;font-size:14px;color:#34415e}.links a:hover{color:var(--blue)}.nav-actions{display:flex;gap:10px}.lang,.menu{border:1px solid var(--line);background:#fff;border-radius:12px;padding:9px 14px;cursor:pointer;font-weight:700;color:var(--navy)}.menu{display:none}
-.hero{background:linear-gradient(115deg,#0c1d4c,#172e78 65%,#123b83);color:#fff;padding:80px 0}.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:40px}.eyebrow{color:#73e5f5;font-size:13px;font-weight:700}.hero h1{font-size:clamp(32px,4.5vw,52px);line-height:1.3;margin:12px 0 16px}.hero h1 span{color:#62d9ef}.hero p{color:#dce8ff;font-size:16px;margin:0 0 24px}.btns{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 22px;border-radius:12px;font-weight:700;border:1px solid transparent;cursor:pointer}.primary{background:var(--cyan);color:#06264c}.secondary{border-color:#ffffff70;color:#fff}.hero-card{background:#fff;color:var(--ink);border-radius:24px;padding:26px;box-shadow:0 20px 50px #06143c66;text-align:center}.hero-card img{width:100%;max-height:210px;object-fit:contain}.hero-tan{margin-top:12px;background:#f0f7ff;border:1px dashed #1838b744;border-radius:10px;padding:6px;font-size:13px;font-weight:700;color:var(--blue)}
-.trust{padding:22px 0;border-bottom:1px solid var(--line)}.trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;text-align:center}.trust-item{color:var(--navy);font-weight:700}.trust-item b{display:block;font-size:13px;color:var(--muted);font-weight:400}
+header{position:sticky;top:0;z-index:20;background:#ffffffed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);animation:dropIn .5s ease both}
+.nav{height:80px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;color:var(--navy)}.brand img{width:58px;height:58px;object-fit:contain;border-radius:10px;transition:transform .4s}.brand:hover img{transform:rotate(-6deg) scale(1.06)}.brand small{display:block;color:var(--muted);font-size:10px}.links{display:flex;align-items:center;gap:18px;font-size:14px;color:#34415e}.links a{position:relative;padding:4px 0}.links a::after{content:"";position:absolute;right:0;bottom:0;height:2px;width:0;background:var(--cyan);border-radius:2px;transition:width .3s}.links a:hover::after{width:100%}.links a:hover{color:var(--blue)}.nav-actions{display:flex;gap:10px}.lang,.menu{border:1px solid var(--line);background:#fff;border-radius:12px;padding:9px 14px;cursor:pointer;font-weight:700;color:var(--navy)}.menu{display:none}.nav-apply{border:0;border-radius:12px;padding:10px 18px;cursor:pointer;font-family:inherit;font-weight:800;font-size:13px;color:#fff;background:linear-gradient(120deg,var(--blue),var(--cyan));box-shadow:0 8px 20px #1838b740;transition:transform .2s,box-shadow .2s;white-space:nowrap}.nav-apply:hover{transform:translateY(-2px);box-shadow:0 12px 26px #1838b755}.nav-apply:active{transform:translateY(0)}.nav-apply .na-short{display:none}
+.hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#0c1d4c,#172e78 65%,#123b83);color:#fff;padding:80px 0}.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:40px}
+.eyebrow{color:#73e5f5;font-size:13px;font-weight:700}.hero h1{font-size:clamp(32px,4.5vw,52px);line-height:1.3;margin:12px 0 16px}.hero h1 span{color:#62d9ef}.hero p{color:#dce8ff;font-size:16px;margin:0 0 24px}.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 22px;border-radius:12px;font-weight:700;border:1px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s}.btn:hover{transform:translateY(-2px)}.btn.primary:hover{box-shadow:0 12px 26px #19b9dc55}.btn.secondary:hover{box-shadow:0 12px 26px #00000055}.primary{background:var(--cyan);color:#06264c}.secondary{border-color:#ffffff70;color:#fff}
+.hero-card{background:#fff;color:var(--ink);border-radius:24px;padding:26px;box-shadow:0 20px 50px #06143c66;text-align:center;animation:float 6s ease-in-out infinite}.hero-card img{width:100%;max-height:210px;object-fit:contain}.hero-tan{margin-top:12px;background:#f0f7ff;border:1px dashed #1838b744;border-radius:10px;padding:6px;font-size:13px;font-weight:700;color:var(--blue)}
+/* --- animated hero background --- */
+.hero-bg{position:absolute;inset:0;z-index:1;overflow:hidden}
+.hero-bg i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;animation:drift 14s ease-in-out infinite alternate}
+.hero-bg i:nth-child(1){width:340px;height:340px;background:#19b9dc;top:-90px;right:-60px}
+.hero-bg i:nth-child(2){width:260px;height:260px;background:#1838b7;bottom:-100px;left:-40px;animation-duration:18s;animation-delay:-4s}
+.hero-bg i:nth-child(3){width:200px;height:200px;background:#62d9ef;top:40%;right:35%;animation-duration:11s;animation-delay:-7s;opacity:.28}
+.hero-bg .grid-lines{position:absolute;inset:0;background-image:linear-gradient(#ffffff14 1px,transparent 1px),linear-gradient(90deg,#ffffff14 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(180deg,#000 0%,transparent 85%);-webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 85%)}
+.trust{padding:22px 0;border-bottom:1px solid var(--line)}.trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;text-align:center}.trust-item{color:var(--navy);font-weight:700;transition:transform .3s}.trust-item:hover{transform:translateY(-3px)}.trust-item b{display:block;font-size:13px;color:var(--muted);font-weight:400}
 section{padding:70px 0}.section-head{text-align:center;max-width:740px;margin:0 auto 36px}.kicker{color:#159fc7;font-weight:800;font-size:13px}.section-head h2{font-size:clamp(26px,3vw,38px);color:var(--navy);margin:6px 0}.section-head p{color:var(--muted);margin:0}
-.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:45px;align-items:center}.about-visual{background:linear-gradient(145deg,#e8faff,#f3f6ff);border-radius:24px;padding:24px;display:grid;place-items:center}.about-visual img{width:80%;max-height:240px;object-fit:contain}.ticks{padding:0;list-style:none;display:grid;gap:8px;margin-top:18px}.ticks li:before{content:"✓";color:var(--red);font-weight:900;margin-left:8px}[dir="ltr"] .ticks li:before{margin-left:0;margin-right:8px}
-.services{background:var(--paper)}.cat-title{color:var(--navy);font-size:20px;margin:32px 0 16px;padding-bottom:6px;border-bottom:2px solid var(--line)}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}.icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#e9faff;color:#078db5;font-weight:700;margin-bottom:12px}.card h3{margin:0 0 6px;color:var(--navy);font-size:17px}.card p{margin:0;color:var(--muted);font-size:14px}
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.contact-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}.contact-line{padding:10px 0;border-bottom:1px solid var(--line)}.contact-line:last-child{border:0}.contact-line b{display:block;color:var(--navy);font-size:13px}.phones{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}.phones a{background:#f0f6ff;padding:4px 10px;border-radius:8px;font-weight:700;color:var(--blue);font-size:13px}
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:45px;align-items:center}
+.about-visual{position:relative;background:linear-gradient(145deg,#e8faff,#f3f6ff);border-radius:24px;padding:24px;display:grid;place-items:center;overflow:hidden;min-height:280px}
+.about-visual img{position:relative;z-index:2;width:80%;max-height:240px;object-fit:contain;animation:float 7s ease-in-out infinite}
+.about-visual::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;border:2px dashed #19b9dc55;animation:spin 30s linear infinite}
+.about-visual::after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;border:2px dashed #1838b744;animation:spin 22s linear infinite reverse}
+.chart-bars{position:absolute;bottom:0;left:0;right:0;height:70px;display:flex;align-items:flex-end;justify-content:center;gap:10px;padding:0 18px;z-index:1;opacity:.65}
+.chart-bars span{flex:1;max-width:34px;background:linear-gradient(180deg,#19b9dc,#1838b7);border-radius:6px 6px 0 0;animation:bar 2.4s ease-in-out infinite;transform-origin:bottom}
+.ticks{padding:0;list-style:none;display:grid;gap:8px;margin-top:18px}.ticks li:before{content:"✓";color:var(--red);font-weight:900;margin-left:8px}[dir="ltr"] .ticks li:before{margin-left:0;margin-right:8px}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:20px}.cat-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:10px;transition:transform .25s,box-shadow .25s,border-color .25s}.cat-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px #10245a1f;border-color:#19b9dc55}.cat-card h3{margin:0;color:var(--navy);font-size:19px}.cat-card p{margin:0;color:var(--muted);font-size:14px}.cat-card .more{margin-top:auto;align-self:flex-start;background:var(--blue);color:#fff;border-radius:10px;padding:9px 18px;font-weight:700;font-size:13px;transition:transform .2s,box-shadow .2s}.cat-card:hover .more{transform:translateY(-2px);box-shadow:0 12px 26px #1838b74d}.cat-card .icon{width:44px;height:44px}.services{background:var(--paper)}.cat-title{color:var(--navy);font-size:20px;margin:32px 0 16px;padding-bottom:6px;border-bottom:2px solid var(--line)}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;transition:transform .25s,box-shadow .25s,border-color .25s}.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px #10245a1f;border-color:#19b9dc55}
+.icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#e9faff;color:#078db5;font-weight:700;margin-bottom:12px;transition:transform .3s,background .3s,color .3s}.card:hover .icon{transform:rotate(-8deg) scale(1.12);background:#19b9dc;color:#06264c}.card h3{margin:0 0 6px;color:var(--navy);font-size:17px}.card p{margin:0;color:var(--muted);font-size:14px}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.contact-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}.contact-line{padding:10px 0;border-bottom:1px solid var(--line)}.contact-line:last-child{border:0}.contact-line b{display:block;color:var(--navy);font-size:13px}.phones{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}.phones a{background:#f0f6ff;padding:4px 10px;border-radius:8px;font-weight:700;color:var(--blue);font-size:13px;transition:background .2s,color .2s,transform .2s}.phones a:hover{background:var(--blue);color:#fff;transform:translateY(-2px)}
 input,textarea{display:block;width:100%;padding:12px;margin:6px 0 14px;border:1px solid #dce3ef;border-radius:10px;font:inherit}
 footer{background:#0b1941;color:#cbd8f3;padding:28px 0}.foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-@media(max-width:850px){.links{display:none;position:absolute;top:80px;right:0;left:0;background:#fff;padding:18px 5%;border-bottom:1px solid var(--line);flex-direction:column}.links.open{display:flex}.menu{display:block}.hero-grid,.about-grid,.contact-grid,.cards,.trust-grid{grid-template-columns:1fr}}
+.faq{max-width:820px;margin:0 auto;display:grid;gap:10px}.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;transition:border-color .2s,box-shadow .2s}.faq details[open]{border-color:#19b9dc66;box-shadow:0 10px 26px #10245a14}.faq summary{cursor:pointer;font-weight:700;color:var(--navy);list-style:none;display:flex;justify-content:space-between;gap:12px}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";color:var(--cyan);font-size:20px;line-height:1}.faq details[open] summary::after{content:"−"}.faq p{margin:10px 0 0;color:var(--muted);font-size:14px}
+.careers{background:var(--paper)}.jobs{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.job{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px;transition:transform .25s,box-shadow .25s,border-color .25s}.job:hover{transform:translateY(-6px);box-shadow:0 18px 40px #10245a1f;border-color:#19b9dc55}
+.job h3{margin:0;color:var(--navy);font-size:18px}.job .tag{align-self:flex-start;background:#e9faff;color:#078db5;font-size:12px;font-weight:700;border-radius:8px;padding:2px 10px}
+.job ul{margin:0;padding:0;list-style:none;color:var(--muted);font-size:14px;display:grid;gap:4px}.job ul li:before{content:"•";color:var(--cyan);font-weight:900;margin-left:8px}[dir="ltr"] .job ul li:before{margin-left:0;margin-right:8px}
+.job .apply{margin-top:auto;align-self:flex-start;background:#f0f6ff;border:1px solid var(--line);color:var(--blue);border-radius:10px;padding:9px 18px;font-weight:700;cursor:pointer;font-size:13px;font-family:inherit;transition:background .2s,color .2s,transform .2s}.job .apply:hover{background:var(--blue);color:#fff;transform:translateY(-2px)}
+select{display:block;width:100%;padding:12px;margin:6px 0 14px;border:1px solid #dce3ef;border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+.job-card{max-width:740px;margin:26px auto 0}.form-note{color:var(--muted);font-size:12.5px;margin:0 0 12px}
+/* services accordion */
+.svc-accs{display:grid;gap:14px;max-width:960px;margin:0 auto}
+.svc-acc{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.svc-acc[open]{border-color:#19b9dc66;box-shadow:0 14px 34px #10245a1a}
+.svc-acc summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:20px 22px}
+.svc-acc summary::-webkit-details-marker{display:none}
+.acc-ic{width:46px;height:46px;flex:0 0 46px;border-radius:14px;display:grid;place-items:center;background:#e9faff;color:#078db5;font-weight:800}
+.svc-acc[open] .acc-ic{background:var(--cyan);color:#06264c}
+.acc-t{flex:1;display:flex;flex-direction:column;gap:2px}
+.acc-t b{color:var(--navy);font-size:18px}.acc-t small{color:var(--muted);font-size:12.5px}
+.acc-x{width:30px;height:30px;flex:0 0 30px;border-radius:50%;display:grid;place-items:center;background:#f0f6ff;color:var(--blue);font-weight:800;transition:transform .25s,background .25s,color .25s}
+.acc-x::before{content:"+"}
+.svc-acc[open] .acc-x{transform:rotate(180deg);background:var(--blue);color:#fff}
+.svc-acc[open] .acc-x::before{content:"−"}
+.acc-body{padding:4px 22px 24px;border-top:1px solid var(--line)}
+.svc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:20px 0}
+.svc-grid .card{background:var(--paper);display:flex;flex-direction:column;gap:4px}
+.svc-grid .card p{flex:1}
+.card-apply{margin-top:10px;align-self:flex-start;background:var(--blue);color:#fff;border:0;border-radius:10px;padding:9px 16px;font-weight:700;font-size:13px;font-family:inherit;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.card-apply:hover{transform:translateY(-2px);box-shadow:0 12px 26px #1838b74d}
+.svc-applybar{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;max-width:960px;margin:22px auto 0;background:linear-gradient(115deg,#0c1d4c,#172e78);color:#fff;border-radius:18px;padding:22px 26px}
+.svc-applybar b{display:block;font-size:17px}.svc-applybar span{color:#dce8ff;font-size:13.5px}
+/* apply modal */
+.ap-ov{position:fixed;inset:0;z-index:99990;background:#0b1941cc;display:none;align-items:center;justify-content:center;padding:16px}
+.ap-ov.show{display:flex}
+.ap-box{background:#fff;border-radius:20px;width:min(520px,100%);max-height:90dvh;overflow-y:auto;padding:24px;font-family:Tahoma,Arial}
+.ap-box h3{margin:0 0 4px;color:var(--navy);font-size:19px}.ap-box p{margin:0 0 14px;color:var(--muted);font-size:13px}
+.ap-close{float:left;border:0;background:#f0f6ff;color:var(--blue);border-radius:10px;width:34px;height:34px;font-size:18px;cursor:pointer}
+.ap-box label{font-size:13px;font-weight:700;color:var(--navy)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}.reveal.in{opacity:1;transform:none}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}100%{transform:translate(-40px,30px) scale(1.15)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bar{0%,100%{height:22%}50%{height:100%}}
+@keyframes dropIn{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+@media(max-width:850px){.links{display:none;position:absolute;top:80px;right:0;left:0;background:#fff;padding:18px 5%;border-bottom:1px solid var(--line);flex-direction:column}.links.open{display:flex}.menu{display:block}.nav-apply{padding:9px 13px;font-size:12.5px}.hero-grid,.about-grid,.contact-grid,.cards,.trust-grid,.jobs,.cats{grid-template-columns:1fr}}
+
+/* --- hero scene: laptop + tower + rings --- */
+.hero-card.hs{position:relative;overflow:hidden;padding:20px 20px 16px;display:flex;flex-direction:column;align-items:center;gap:10px;background:radial-gradient(130% 95% at 50% 0%,#e9f6ff,#fff 62%)}
+.hs-rings{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.hs-rings i{position:absolute;width:290px;height:290px;border-radius:50%;border:2px dashed #19b9dc59;animation:spin 28s linear infinite}
+.hs-rings i:nth-child(2){width:200px;height:200px;border:2px solid #1838b73d;border-left-color:transparent;border-bottom-color:transparent;animation-duration:15s;animation-direction:reverse}
+.hs-rings i:nth-child(3){width:110px;height:110px;border:2px dotted #19b9dc66;animation-duration:9s}
+.hs-scene{position:relative;z-index:2;width:100%;max-width:330px;height:225px}
+.hs-scene svg{position:absolute;bottom:0;display:block}
+.hs-tower{right:0;width:92px;height:180px;animation:hsFloat 6.5s ease-in-out infinite;filter:drop-shadow(0 14px 20px #10245a3d)}
+.hs-laptop{left:0;width:192px;height:127px;animation:hsFloat 5.2s ease-in-out infinite;animation-delay:-1.6s;filter:drop-shadow(0 16px 22px #10245a45)}
+.hs-tower .win{fill:#62d9ef;animation:winGlow 3s ease-in-out infinite}
+.hs-tower .win:nth-child(3n){animation-delay:.5s}.hs-tower .win:nth-child(3n+2){animation-delay:1.1s}
+.hs-tower .win:nth-child(4n){animation-delay:1.7s}.hs-tower .win:nth-child(5n){animation-delay:2.3s}
+.hs-bars rect{fill:#19b9dc;transform-box:fill-box;transform-origin:bottom;animation:hsBar 2.4s ease-in-out infinite}
+.hs-bars rect:nth-child(2){animation-delay:.25s}.hs-bars rect:nth-child(3){animation-delay:.5s}
+.hs-bars rect:nth-child(4){animation-delay:.75s}.hs-bars rect:nth-child(5){animation-delay:1s}
+.hs-bars rect:nth-child(6){animation-delay:1.25s}
+.hs-line{stroke:#4de3ff;stroke-width:3;fill:none;stroke-linecap:round;stroke-dasharray:260;stroke-dashoffset:260;animation:hsDraw 5s ease-in-out infinite}
+.hs-node{fill:#fff;animation:winGlow 2.2s ease-in-out infinite}
+.hs-chip{position:absolute;z-index:3;display:flex;align-items:center;gap:6px;background:#fff;border:1px solid #dbe7ff;border-radius:12px;padding:5px 10px;font-size:12px;font-weight:800;color:#10245a;box-shadow:0 10px 22px #10245a26;animation:hsFloat 4.6s ease-in-out infinite}
+.hs-chip b{color:#0f8fb3}
+.hs-c1{top:4px;left:2px;animation-delay:-1s}
+.hs-c2{top:2px;right:0;animation-delay:-2.4s}
+.hs-c3{bottom:52px;right:-6px;animation-delay:-3.2s;font-size:11px;padding:4px 8px}
+.hs-meta{position:relative;z-index:2;text-align:center;line-height:1.5}
+.hs-meta strong{font-size:19px;letter-spacing:1px;color:var(--navy)}
+.hs-meta small{color:var(--muted);font-size:12px}
+@keyframes hsFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes hsBar{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+@keyframes winGlow{0%,100%{opacity:.3}50%{opacity:1}}
+@keyframes hsDraw{0%{stroke-dashoffset:260}55%,100%{stroke-dashoffset:0}}
+.hs-robot{left:164px;bottom:2px;width:62px;height:74px;animation:rbWalk 7s ease-in-out infinite;filter:drop-shadow(0 10px 16px #10245a3d)}
+.hs-robot .eye{fill:#4de3ff;transform-box:fill-box;transform-origin:center;animation:rbBlink 3.6s ease-in-out infinite}
+.hs-robot .arm{transform-box:fill-box;transform-origin:top center;animation:rbWave 1.8s ease-in-out infinite}
+.hs-robot .ant{animation:winGlow 1.4s ease-in-out infinite}
+@keyframes rbWalk{0%,100%{transform:translate(0,0) rotate(-2deg)}25%{transform:translate(-14px,-6px) rotate(2deg)}50%{transform:translate(-28px,0) rotate(-2deg)}75%{transform:translate(-14px,-6px) rotate(2deg)}}
+@keyframes rbWave{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(-34deg)}}
+@keyframes rbBlink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.15)}}
+@media(max-width:480px){.nav{gap:8px}.nav-actions{gap:6px}.lang{padding:8px 10px;font-size:12px}.menu{padding:8px 11px}.nav-apply{padding:9px 12px}.nav-apply .na-full{display:none}.nav-apply .na-short{display:inline}.hs-scene{max-width:280px;height:200px}.hs-laptop{width:180px;height:118px}.hs-tower{width:86px;height:166px}.hs-robot{left:150px;width:56px;height:66px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <div class="topbar"><div class="wrap"><span data-ar="العين، الإمارات العربية المتحدة" data-en="Al Ain, United Arab Emirates">العين، الإمارات العربية المتحدة</span><span class="tan" dir="ltr">TAN: 30002190</span><span>OXBRIDGE AUDITING &amp; TAX CONSULTANCY</span></div></div>
 <header><div class="wrap nav">
 <a class="brand" href="#home"><img src="logo.png" alt="شعار أوكس برج"><span><span data-ar="أوكس برج" data-en="OXBRIDGE">أوكس برج</span><small data-ar="لتدقيق الحسابات والاستشارات الضريبية" data-en="Auditing &amp; Tax Consultancy">لتدقيق الحسابات والاستشارات الضريبية</small></span></a>
-<nav class="links" id="links"><a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a><a href="#about" data-ar="من نحن" data-en="About">من نحن</a><a href="#services" data-ar="خدماتنا" data-en="Services">خدماتنا</a><a href="#contact" data-ar="تواصل معنا" data-en="Contact">تواصل معنا</a></nav>
-<div class="nav-actions"><button class="lang" id="langBtn" type="button">English</button><button class="menu" id="menuBtn" type="button">☰</button></div>
+<nav class="links" id="links"><a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a><a href="#about" data-ar="من نحن" data-en="About">من نحن</a><a href="services.html" data-ar="خدماتنا" data-en="Services">خدماتنا</a><a href="#careers" data-ar="الوظائف" data-en="Careers">الوظائف</a><a href="#faq" data-ar="الأسئلة الشائعة" data-en="FAQ">الأسئلة الشائعة</a><a href="#contact" data-ar="تواصل معنا" data-en="Contact">تواصل معنا</a></nav>
+<div class="nav-actions"><button class="nav-apply" id="navApply" type="button"><span class="na-full" data-ar="قدّم الآن" data-en="Apply Now">قدّم الآن</span><span class="na-short" data-ar="قدّم" data-en="Apply">قدّم</span></button><button class="lang" id="langBtn" type="button">English</button><button class="menu" id="menuBtn" type="button">☰</button></div>
 </div></header>
-<section class="hero" id="home"><div class="wrap hero-grid">
+<section class="hero" id="home">
+<div class="hero-bg"><div class="grid-lines"></div><i></i><i></i><i></i></div>
+<div class="wrap hero-grid">
 <div>
 <div class="eyebrow" data-ar="محاسبون قانونيون ووكلاء ضرائب ومستشارون" data-en="CHARTERED ACCOUNTANTS, TAX AGENTS &amp; CONSULTANTS">محاسبون قانونيون ووكلاء ضرائب ومستشارون</div>
 <h1 data-ar="رؤية مالية أوضح،<br><span>وقرارات أعمال أقوى</span>" data-en="Clearer financial vision,<br><span>stronger business decisions</span>">رؤية مالية أوضح،<br><span>وقرارات أعمال أقوى</span></h1>
 <p data-ar="نقدم جميع خدمات الوكيل الضريبي المعتمد من الهيئة الاتحادية للضرائب، وخدمات المحاسبة والتدقيق وإعداد القوائم المالية المعتمدة في وزارة الاقتصاد." data-en="Approved Tax Agent services by the Federal Tax Authority (FTA), Chartered Accounting, Auditing, and Financial Statements certified by the Ministry of Economy.">نقدم جميع خدمات الوكيل الضريبي المعتمد من الهيئة الاتحادية للضرائب، وخدمات المحاسبة والتدقيق وإعداد القوائم المالية المعتمدة في وزارة الاقتصاد.</p>
-<div class="btns"><a class="btn primary" href="#services" data-ar="اكتشف خدماتنا" data-en="Our Services">اكتشف خدماتنا</a><a class="btn secondary" href="#contact" data-ar="تواصل معنا" data-en="Contact Us">تواصل معنا</a></div>
+<div class="btns"><a class="btn primary" href="services.html" data-ar="اكتشف خدماتنا" data-en="Our Services">اكتشف خدماتنا</a><a class="btn secondary" href="#contact" data-ar="تواصل معنا" data-en="Contact Us">تواصل معنا</a></div>
 </div>
-<div class="hero-card"><img src="logo.png" alt="OXBRIDGE"><div><strong>OXBRIDGE</strong><br><small>Auditing &amp; Tax Consultancy</small></div><div class="hero-tan" data-ar="رقم الوكالة الضريبية: 30002190" data-en="Tax Agency Number (TAN): 30002190">رقم الوكالة الضريبية: 30002190</div></div>
-</div></section>
+<div class="hero-card hs">
+  <div class="hs-rings" aria-hidden="true"><i></i><i></i><i></i></div>
+  <span class="hs-chip hs-c1">✓ <b>FTA</b></span>
+  <span class="hs-chip hs-c2"><b>%</b> Tax</span>
+  <span class="hs-chip hs-c3" dir="ltr">TAN 30002190</span>
+  <div class="hs-scene" aria-hidden="true">
+    <svg class="hs-tower" viewBox="0 0 100 195">
+      <defs><linearGradient id="tgr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2c58cc"/><stop offset="1" stop-color="#0f2050"/></linearGradient><linearGradient id="tgr2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4de3ff"/><stop offset="1" stop-color="#1838b7"/></linearGradient></defs>
+      <rect x="44" y="0" width="8" height="16" rx="4" fill="#4de3ff"/>
+      <rect x="22" y="12" width="52" height="30" rx="9" fill="url(#tgr2)"/>
+      <rect x="6" y="34" width="84" height="160" rx="11" fill="url(#tgr)"/>
+      <rect x="44" y="170" width="24" height="24" rx="5" fill="#19b9dc" opacity=".85"/>
+      <rect class="win" x="16" y="36" width="12" height="11" rx="2.5"/><rect class="win" x="35" y="36" width="12" height="11" rx="2.5"/><rect class="win" x="54" y="36" width="12" height="11" rx="2.5"/><rect class="win" x="73" y="36" width="12" height="11" rx="2.5"/><rect class="win" x="16" y="54" width="12" height="11" rx="2.5"/><rect class="win" x="35" y="54" width="12" height="11" rx="2.5"/><rect class="win" x="54" y="54" width="12" height="11" rx="2.5"/><rect class="win" x="73" y="54" width="12" height="11" rx="2.5"/><rect class="win" x="16" y="72" width="12" height="11" rx="2.5"/><rect class="win" x="35" y="72" width="12" height="11" rx="2.5"/><rect class="win" x="54" y="72" width="12" height="11" rx="2.5"/><rect class="win" x="73" y="72" width="12" height="11" rx="2.5"/><rect class="win" x="16" y="90" width="12" height="11" rx="2.5"/><rect class="win" x="35" y="90" width="12" height="11" rx="2.5"/><rect class="win" x="54" y="90" width="12" height="11" rx="2.5"/><rect class="win" x="73" y="90" width="12" height="11" rx="2.5"/><rect class="win" x="16" y="108" width="12" height="11" rx="2.5"/><rect class="win" x="35" y="108" width="12" height="11" rx="2.5"/><rect class="win" x="54" y="108" width="12" height="11" rx="2.5"/><rect class="win" x="73" y="108" width="12" height="11" rx="2.5"/><rect class="win" x="16" y="126" width="12" height="11" rx="2.5"/><rect class="win" x="35" y="126" width="12" height="11" rx="2.5"/><rect class="win" x="54" y="126" width="12" height="11" rx="2.5"/><rect class="win" x="73" y="126" width="12" height="11" rx="2.5"/><rect class="win" x="16" y="144" width="12" height="11" rx="2.5"/><rect class="win" x="35" y="144" width="12" height="11" rx="2.5"/><rect class="win" x="54" y="144" width="12" height="11" rx="2.5"/><rect class="win" x="73" y="144" width="12" height="11" rx="2.5"/><rect class="win" x="16" y="162" width="12" height="11" rx="2.5"/><rect class="win" x="35" y="162" width="12" height="11" rx="2.5"/><rect class="win" x="54" y="162" width="12" height="11" rx="2.5"/><rect class="win" x="73" y="162" width="12" height="11" rx="2.5"/>
+    </svg>
+    <svg class="hs-laptop" viewBox="0 0 220 142">
+      <defs><linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#123a86"/><stop offset="1" stop-color="#08183a"/></linearGradient></defs>
+      <rect x="20" y="4" width="180" height="116" rx="12" fill="#0e2a63"/>
+      <rect x="29" y="13" width="162" height="98" rx="6" fill="url(#scr)"/>
+      <g opacity=".35" stroke="#62d9ef" stroke-width="1"><path d="M29 60h162M29 90h162M75 13v98M120 13v98M155 13v98"/></g>
+      <text x="138" y="40" fill="#4de3ff" font-family="Tahoma,Arial" font-size="15" font-weight="700">9%</text>
+      <g class="hs-bars"><rect x="40" y="72" width="13" height="26" rx="3"/><rect x="62" y="72" width="13" height="26" rx="3"/><rect x="84" y="72" width="13" height="26" rx="3"/><rect x="106" y="72" width="13" height="26" rx="3"/><rect x="128" y="72" width="13" height="26" rx="3"/><rect x="150" y="72" width="13" height="26" rx="3"/></g>
+      <path class="hs-line" d="M40 70 L62 60 L84 50 L106 62 L128 44 L150 56 L172 34"/>
+      <circle class="hs-node" cx="172" cy="34" r="4"/>
+      <rect x="0" y="120" width="220" height="15" rx="7.5" fill="#1838b7"/>
+      <rect x="84" y="116" width="52" height="7" rx="3.5" fill="#0e2a63"/>
+    </svg>
+    <svg class="hs-robot" viewBox="0 0 90 104">
+      <rect class="ant" x="43" y="2" width="4" height="14" rx="2" fill="#4de3ff"/>
+      <circle class="ant" cx="45" cy="2" r="4" fill="#19b9dc"/>
+      <rect x="14" y="16" width="62" height="46" rx="16" fill="#1838b7"/>
+      <rect x="21" y="24" width="48" height="26" rx="11" fill="#0b1c46"/>
+      <ellipse class="eye" cx="34" cy="37" rx="5" ry="5.5"/>
+      <ellipse class="eye" cx="56" cy="37" rx="5" ry="5.5"/>
+      <rect x="38" y="45" width="14" height="4" rx="2" fill="#19b9dc"/>
+      <rect x="27" y="64" width="36" height="30" rx="11" fill="#2c58cc"/>
+      <rect x="35" y="72" width="20" height="12" rx="4" fill="#4de3ff" opacity=".8"/>
+      <g class="arm"><rect x="64" y="66" width="11" height="26" rx="5.5" fill="#19b9dc"/></g>
+      <rect x="14" y="68" width="11" height="24" rx="5.5" fill="#19b9dc"/>
+      <rect x="29" y="92" width="14" height="10" rx="4" fill="#0e2a63"/>
+      <rect x="47" y="92" width="14" height="10" rx="4" fill="#0e2a63"/>
+    </svg>
+  </div>
+  <div class="hs-meta"><strong>OXBRIDGE</strong><br><small>Auditing &amp; Tax Consultancy</small></div>
+  <div class="hero-tan" data-ar="رقم الوكالة الضريبية: 30002190" data-en="Tax Agency Number (TAN): 30002190">رقم الوكالة الضريبية: 30002190</div>
+</div></div>
+</section>
 <div class="trust"><div class="wrap trust-grid">
-<div class="trust-item">✓ <span data-ar="وكيل ضريبي معتمد" data-en="Approved Tax Agent">وكيل ضريبي معتمد</span><b data-ar="من الهيئة الاتحادية للضرائب (FTA)" data-en="By Federal Tax Authority (FTA)">من الهيئة الاتحادية للضرائب (FTA)</b></div>
-<div class="trust-item">✓ <span data-ar="قوائم مالية وميزانيات معتمدة" data-en="Certified Financial Statements">قوائم مالية وميزانيات معتمدة</span><b data-ar="في وزارة الاقتصاد والهيئة الاتحادية للضرائب" data-en="Ministry of Economy &amp; FTA">في وزارة الاقتصاد والهيئة الاتحادية للضرائب</b></div>
-<div class="trust-item">✓ <span data-ar="محاسبون قانونيون ومستشارون" data-en="Chartered Accountants">محاسبون قانونيون ومستشارون</span><b data-ar="مدينة العين - الإمارات العربية المتحدة" data-en="Al Ain - UAE">مدينة العين - الإمارات العربية المتحدة</b></div>
+<div class="trust-item"><span>✓ </span><span data-ar="وكيل ضريبي معتمد" data-en="Approved Tax Agent">وكيل ضريبي معتمد</span><b data-ar="من الهيئة الاتحادية للضرائب (FTA)" data-en="By Federal Tax Authority (FTA)">من الهيئة الاتحادية للضرائب (FTA)</b></div>
+<div class="trust-item"><span>✓ </span><span data-ar="قوائم مالية وميزانيات معتمدة" data-en="Certified Financial Statements">قوائم مالية وميزانيات معتمدة</span><b data-ar="في وزارة الاقتصاد والهيئة الاتحادية للضرائب" data-en="Ministry of Economy &amp; FTA">في وزارة الاقتصاد والهيئة الاتحادية للضرائب</b></div>
+<div class="trust-item"><span>✓ </span><span data-ar="محاسبون قانونيون ومستشارون" data-en="Chartered Accountants">محاسبون قانونيون ومستشارون</span><b data-ar="مدينة العين - الإمارات العربية المتحدة" data-en="Al Ain - UAE">مدينة العين - الإمارات العربية المتحدة</b></div>
 </div></div>
 <section id="about"><div class="wrap about-grid">
-<div class="about-visual"><img src="logo.png" alt="OXBRIDGE"></div>
-<div>
+<div class="about-visual reveal">
+<div class="chart-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<img src="logo.png" alt="OXBRIDGE">
+</div>
+<div class="reveal">
 <div class="kicker" data-ar="من نحن" data-en="WHO WE ARE">من نحن</div>
 <h2 data-ar="خبرة مالية وضريبية معتمدة تدعم نجاح أعمالك" data-en="Certified financial &amp; tax expertise for your business">خبرة مالية وضريبية معتمدة تدعم نجاح أعمالك</h2>
 <p data-ar="أوكس برج لتدقيق الحسابات والاستشارات الضريبية تقدم خدمات متكاملة تشمل تسجيل وإلغاء الضرائب، حل المشاكل الضريبية، إعداد الميزانيات وتصنيف الشركات." data-en="Oxbridge Auditing &amp; Tax Consultancy delivers full services including tax registration, cancellation, resolving tax disputes, balance sheets, and company classification.">أوكس برج لتدقيق الحسابات والاستشارات الضريبية تقدم خدمات متكاملة تشمل تسجيل وإلغاء الضرائب، حل المشاكل الضريبية، إعداد الميزانيات وتصنيف الشركات.</p>
@@ -73,37 +225,87 @@ footer{background:#0b1941;color:#cbd8f3;padding:28px 0}.foot{display:flex;justif
 </div>
 </div></section>
 <section class="services" id="services"><div class="wrap">
-<div class="section-head"><div class="kicker" data-ar="ماذا نقدم" data-en="WHAT WE DO">ماذا نقدم</div><h2 data-ar="خدماتنا المهنية" data-en="Our Professional Services">خدماتنا المهنية</h2></div>
-<h3 class="cat-title" data-ar="أولاً: خدمات الاستشارات الضريبية (FTA)" data-en="1. Tax Consultancy Services (FTA)">أولاً: خدمات الاستشارات الضريبية (FTA)</h3>
-<div class="cards">
-<div class="card"><div class="icon">9%</div><h3 data-ar="التسجيل في ضريبة الشركات (9%)" data-en="Corporate Tax Registration (9%)">التسجيل في ضريبة الشركات (9%)</h3><p data-ar="إتمام إجراءات التسجيل والامتثال لضريبة الشركات لدى الهيئة الاتحادية للضرائب." data-en="Complete Corporate Tax registration and FTA compliance.">إتمام إجراءات التسجيل والامتثال لضريبة الشركات لدى الهيئة الاتحادية للضرائب.</p></div>
-<div class="card"><div class="icon">5%</div><h3 data-ar="التسجيل وإلغاء ضريبة القيمة المضافة" data-en="VAT Registration &amp; Cancellation">التسجيل وإلغاء ضريبة القيمة المضافة</h3><p data-ar="التسجيل في ضريبة القيمة المضافة (5%) وتقديم الإقرارات الضريبية وإلغاء التسجيل." data-en="VAT (5%) registration, VAT filing, and deregistration.">التسجيل في ضريبة القيمة المضافة (5%) وتقديم الإقرارات الضريبية وإلغاء التسجيل.</p></div>
-<div class="card"><div class="icon">⌂</div><h3 data-ar="استرداد ضريبة مساكن المواطنين والمساجد" data-en="Citizens' Homes &amp; Mosques VAT Refund">استرداد ضريبة مساكن المواطنين والمساجد</h3><p data-ar="تقديم طلبات استرداد الضريبة لمساكن المواطنين واسترداد ضريبة المساجد." data-en="VAT refund applications for UAE citizens' homes and mosques.">تقديم طلبات استرداد الضريبة لمساكن المواطنين واسترداد ضريبة المساجد.</p></div>
-<div class="card"><div class="icon">⚖</div><h3 data-ar="طلبات الإعفاء والتقسيط والاستثناءات" data-en="Reconsiderations &amp; Penalty Waivers">طلبات الإعفاء والتقسيط والاستثناءات</h3><p data-ar="تقديم طلبات إعادة النظر، الإعفاء من الغرامات، التقسيط، والاستثناءات الإدارية." data-en="Reconsiderations, penalty waivers, installments, and administrative exceptions.">تقديم طلبات إعادة النظر، الإعفاء من الغرامات، التقسيط، والاستثناءات الإدارية.</p></div>
-<div class="card"><div class="icon">🏢</div><h3 data-ar="ضريبة العقارات التجارية" data-en="VAT on Commercial Property">ضريبة العقارات التجارية</h3><p data-ar="مدفوعات ضريبة القيمة المضافة على مبيعات وتأجير العقارات التجارية." data-en="Payment and compliance of VAT on commercial property.">مدفوعات ضريبة القيمة المضافة على مبيعات وتأجير العقارات التجارية.</p></div>
-<div class="card"><div class="icon">✉</div><h3 data-ar="شهادة الحالة الضريبية وربط البريد" data-en="Clearance Certificate &amp; TRN Email">شهادة الحالة الضريبية وربط البريد</h3><p data-ar="إصدار شهادة حالة التسجيل الضريبي وربط رقم التسجيل الضريبي بالبريد الإلكتروني الجديد." data-en="Tax Clearance Certificate and linking TRN to new email.">إصدار شهادة حالة التسجيل الضريبي وربط رقم التسجيل الضريبي بالبريد الإلكتروني الجديد.</p></div>
+<div class="section-head"><div class="kicker" data-ar="ماذا نقدم" data-en="WHAT WE DO">ماذا نقدم</div><h2 data-ar="خدماتنا المهنية" data-en="Our Professional Services">خدماتنا المهنية</h2><p data-ar="اضغط على أي قسم لتشاهد كل الخدمات، واختر الخدمة التي تريد التقديم عليها." data-en="Click any section to see every service, then pick the one you want to apply for.">اضغط على أي قسم لتشاهد كل الخدمات، واختر الخدمة التي تريد التقديم عليها.</p></div>
+<div class="svc-accs">
+<details class="svc-acc" data-svc="tax">
+<summary><span class="acc-ic">%</span><span class="acc-t"><b data-ar="خدمات الاستشارات الضريبية (FTA)" data-en="Tax Consultancy Services (FTA)">خدمات الاستشارات الضريبية (FTA)</b><small data-ar="6 خدمات ضريبية معتمدة من الهيئة الاتحادية للضرائب - اضغط للعرض" data-en="6 FTA-approved tax services - click to expand">6 خدمات ضريبية معتمدة من الهيئة الاتحادية للضرائب - اضغط للعرض</small></span><span class="acc-x"></span></summary>
+<div class="acc-body">
+<div class="svc-grid">
+<div class="card"><div class="icon">9%</div><h3 data-ar="التسجيل في ضريبة الشركات (9%)" data-en="Corporate Tax Registration (9%)">التسجيل في ضريبة الشركات (9%)</h3><p data-ar="إتمام إجراءات التسجيل والامتثال لضريبة الشركات لدى الهيئة الاتحادية للضرائب." data-en="Complete Corporate Tax registration and FTA compliance.">إتمام إجراءات التسجيل والامتثال لضريبة الشركات لدى الهيئة الاتحادية للضرائب.</p><button class="card-apply" type="button" data-item="tax|التسجيل في ضريبة الشركات (9%)" data-ar="قدّم على هذه الخدمة" data-en="Apply for this service">قدّم على هذه الخدمة</button></div>
+<div class="card"><div class="icon">5%</div><h3 data-ar="التسجيل وإلغاء ضريبة القيمة المضافة" data-en="VAT Registration &amp; Cancellation">التسجيل وإلغاء ضريبة القيمة المضافة</h3><p data-ar="التسجيل في ضريبة القيمة المضافة (5%) وتقديم الإقرارات الضريبية وإلغاء التسجيل." data-en="VAT (5%) registration, VAT filing, and deregistration.">التسجيل في ضريبة القيمة المضافة (5%) وتقديم الإقرارات الضريبية وإلغاء التسجيل.</p><button class="card-apply" type="button" data-item="tax|التسجيل وإلغاء ضريبة القيمة المضافة" data-ar="قدّم على هذه الخدمة" data-en="Apply for this service">قدّم على هذه الخدمة</button></div>
+<div class="card"><div class="icon">⌂</div><h3 data-ar="استرداد ضريبة مساكن المواطنين والمساجد" data-en="Citizens' Homes &amp; Mosques VAT Refund">استرداد ضريبة مساكن المواطنين والمساجد</h3><p data-ar="تقديم طلبات استرداد الضريبة لمساكن المواطنين واسترداد ضريبة المساجد." data-en="VAT refund applications for UAE citizens' homes and mosques.">تقديم طلبات استرداد الضريبة لمساكن المواطنين واسترداد ضريبة المساجد.</p><button class="card-apply" type="button" data-item="tax|استرداد ضريبة مساكن المواطنين والمساجد" data-ar="قدّم على هذه الخدمة" data-en="Apply for this service">قدّم على هذه الخدمة</button></div>
+<div class="card"><div class="icon">⚖</div><h3 data-ar="طلبات الإعفاء والتقسيط والاستثناءات" data-en="Reconsiderations &amp; Penalty Waivers">طلبات الإعفاء والتقسيط والاستثناءات</h3><p data-ar="تقديم طلبات إعادة النظر، الإعفاء من الغرامات، التقسيط، والاستثناءات الإدارية." data-en="Reconsiderations, penalty waivers, installments, and administrative exceptions.">تقديم طلبات إعادة النظر، الإعفاء من الغرامات، التقسيط، والاستثناءات الإدارية.</p><button class="card-apply" type="button" data-item="tax|طلبات الإعفاء والتقسيط والاستثناءات" data-ar="قدّم على هذه الخدمة" data-en="Apply for this service">قدّم على هذه الخدمة</button></div>
+<div class="card"><div class="icon">🏢</div><h3 data-ar="ضريبة العقارات التجارية" data-en="VAT on Commercial Property">ضريبة العقارات التجارية</h3><p data-ar="مدفوعات ضريبة القيمة المضافة على مبيعات وتأجير العقارات التجارية." data-en="Payment and compliance of VAT on commercial property.">مدفوعات ضريبة القيمة المضافة على مبيعات وتأجير العقارات التجارية.</p><button class="card-apply" type="button" data-item="tax|ضريبة العقارات التجارية" data-ar="قدّم على هذه الخدمة" data-en="Apply for this service">قدّم على هذه الخدمة</button></div>
+<div class="card"><div class="icon">✉</div><h3 data-ar="شهادة الحالة الضريبية وربط البريد" data-en="Clearance Certificate &amp; TRN Email">شهادة الحالة الضريبية وربط البريد</h3><p data-ar="إصدار شهادة حالة التسجيل الضريبي وربط رقم التسجيل الضريبي بالبريد الإلكتروني الجديد." data-en="Tax Clearance Certificate and linking TRN to new email.">إصدار شهادة حالة التسجيل الضريبي وربط رقم التسجيل الضريبي بالبريد الإلكتروني الجديد.</p><button class="card-apply" type="button" data-item="tax|شهادة الحالة الضريبية وربط البريد" data-ar="قدّم على هذه الخدمة" data-en="Apply for this service">قدّم على هذه الخدمة</button></div>
 </div>
-<h3 class="cat-title" data-ar="ثانياً: خدمات المحاسبة والتدقيق والتصنيف" data-en="2. Accounting, Audit &amp; Classification">ثانياً: خدمات المحاسبة والتدقيق والتصنيف</h3>
-<div class="cards">
-<div class="card"><div class="icon">▤</div><h3 data-ar="التدقيق والميزانية العمومية" data-en="Auditing &amp; Balance Sheet">التدقيق والميزانية العمومية</h3><p data-ar="إعداد قوائم مالية وميزانية معتمدة في وزارة الاقتصاد والهيئة الاتحادية للضرائب." data-en="Certified financial statements and balance sheets.">إعداد قوائم مالية وميزانية معتمدة في وزارة الاقتصاد والهيئة الاتحادية للضرائب.</p></div>
-<div class="card"><div class="icon">▦</div><h3 data-ar="المحاسبة ومسك الدفاتر" data-en="Accounting &amp; Bookkeeping">المحاسبة ومسك الدفاتر</h3><p data-ar="تنظيم السجلات والقيود المحاسبية اليومية ومسك الدفاتر بدقة واحترافية." data-en="Daily accounting records and professional bookkeeping.">تنظيم السجلات والقيود المحاسبية اليومية ومسك الدفاتر بدقة واحترافية.</p></div>
-<div class="card"><div class="icon">🏗</div><h3 data-ar="تصنيف المقاولين والاستشاريين" data-en="Contractor &amp; Consultant Classification">تصنيف المقاولين والاستشاريين</h3><p data-ar="إنجاز متطلبات تصنيف المقاولين وتصنيف المكاتب الاستشارية." data-en="Classification of Contractors and Classification of Consultants.">إنجاز متطلبات تصنيف المقاولين وتصنيف المكاتب الاستشارية.</p></div>
-<div class="card"><div class="icon">§</div><h3 data-ar="تقارير المحكمة" data-en="Court Reports">تقارير المحكمة</h3><p data-ar="إعداد تقارير الخبرة المحاسبية والمالية المعتمدة للمحاكم." data-en="Certified financial and accounting court reports.">إعداد تقارير الخبرة المحاسبية والمالية المعتمدة للمحاكم.</p></div>
-<div class="card"><div class="icon">✕</div><h3 data-ar="تصفية الشركات" data-en="Liquidation of Companies">تصفية الشركات</h3><p data-ar="إعداد تقارير تصفية الشركات وإنهاء التزاماتها المالية والضريبية." data-en="Company liquidation reports and legal closure.">إعداد تقارير تصفية الشركات وإنهاء التزاماتها المالية والضريبية.</p></div>
-<div class="card"><div class="icon">✓</div><h3 data-ar="الاستشارات المالية" data-en="Financial Consultancy">الاستشارات المالية</h3><p data-ar="استشارات مالية ومحاسبية لدعم نمو الشركات واستقرارها." data-en="Financial advisory to support business growth.">استشارات مالية ومحاسبية لدعم نمو الشركات واستقرارها.</p></div>
+</div>
+</details>
+<details class="svc-acc" data-svc="acc">
+<summary><span class="acc-ic">▤</span><span class="acc-t"><b data-ar="خدمات المحاسبة والتدقيق والتصنيف" data-en="Accounting, Audit &amp; Classification">خدمات المحاسبة والتدقيق والتصنيف</b><small data-ar="6 خدمات محاسبية وتدقيقية وتصنيفية - اضغط للعرض" data-en="6 accounting, audit and classification services - click to expand">6 خدمات محاسبية وتدقيقية وتصنيفية - اضغط للعرض</small></span><span class="acc-x"></span></summary>
+<div class="acc-body">
+<div class="svc-grid">
+<div class="card"><div class="icon">▤</div><h3 data-ar="التدقيق والميزانية العمومية" data-en="Auditing &amp; Balance Sheet">التدقيق والميزانية العمومية</h3><p data-ar="إعداد قوائم مالية وميزانية معتمدة في وزارة الاقتصاد والهيئة الاتحادية للضرائب." data-en="Certified financial statements and balance sheets.">إعداد قوائم مالية وميزانية معتمدة في وزارة الاقتصاد والهيئة الاتحادية للضرائب.</p><button class="card-apply" type="button" data-item="acc|التدقيق والميزانية العمومية" data-ar="قدّم على هذه الخدمة" data-en="Apply for this service">قدّم على هذه الخدمة</button></div>
+<div class="card"><div class="icon">▦</div><h3 data-ar="المحاسبة ومسك الدفاتر" data-en="Accounting &amp; Bookkeeping">المحاسبة ومسك الدفاتر</h3><p data-ar="تنظيم السجلات والقيود المحاسبية اليومية ومسك الدفاتر بدقة واحترافية." data-en="Daily accounting records and professional bookkeeping.">تنظيم السجلات والقيود المحاسبية اليومية ومسك الدفاتر بدقة واحترافية.</p><button class="card-apply" type="button" data-item="acc|المحاسبة ومسك الدفاتر" data-ar="قدّم على هذه الخدمة" data-en="Apply for this service">قدّم على هذه الخدمة</button></div>
+<div class="card"><div class="icon">🏗</div><h3 data-ar="تصنيف المقاولين والاستشاريين" data-en="Contractor &amp; Consultant Classification">تصنيف المقاولين والاستشاريين</h3><p data-ar="إنجاز متطلبات تصنيف المقاولين وتصنيف المكاتب الاستشارية." data-en="Classification of Contractors and Classification of Consultants.">إنجاز متطلبات تصنيف المقاولين وتصنيف المكاتب الاستشارية.</p><button class="card-apply" type="button" data-item="acc|تصنيف المقاولين والاستشاريين" data-ar="قدّم على هذه الخدمة" data-en="Apply for this service">قدّم على هذه الخدمة</button></div>
+<div class="card"><div class="icon">§</div><h3 data-ar="تقارير المحكمة" data-en="Court Reports">تقارير المحكمة</h3><p data-ar="إعداد تقارير الخبرة المحاسبية والمالية المعتمدة للمحاكم." data-en="Certified financial and accounting court reports.">إعداد تقارير الخبرة المحاسبية والمالية المعتمدة للمحاكم.</p><button class="card-apply" type="button" data-item="acc|تقارير المحكمة" data-ar="قدّم على هذه الخدمة" data-en="Apply for this service">قدّم على هذه الخدمة</button></div>
+<div class="card"><div class="icon">✕</div><h3 data-ar="تصفية الشركات" data-en="Liquidation of Companies">تصفية الشركات</h3><p data-ar="إعداد تقارير تصفية الشركات وإنهاء التزاماتها المالية والضريبية." data-en="Company liquidation reports and legal closure.">إعداد تقارير تصفية الشركات وإنهاء التزاماتها المالية والضريبية.</p><button class="card-apply" type="button" data-item="acc|تصفية الشركات" data-ar="قدّم على هذه الخدمة" data-en="Apply for this service">قدّم على هذه الخدمة</button></div>
+<div class="card"><div class="icon">✓</div><h3 data-ar="الاستشارات المالية" data-en="Financial Consultancy">الاستشارات المالية</h3><p data-ar="استشارات مالية ومحاسبية لدعم نمو الشركات واستقرارها." data-en="Financial advisory to support business growth.">استشارات مالية ومحاسبية لدعم نمو الشركات واستقرارها.</p><button class="card-apply" type="button" data-item="acc|الاستشارات المالية" data-ar="قدّم على هذه الخدمة" data-en="Apply for this service">قدّم على هذه الخدمة</button></div>
+</div>
+</div>
+</details>
+</div>
+<div class="svc-applybar">
+<div><b data-ar="جاهز تبدأ؟" data-en="Ready to start?">جاهز تبدأ؟</b><span data-ar="قدّم على الشركة الآن وسنتواصل معك على الواتساب." data-en="Apply to the company now and we will contact you on WhatsApp.">قدّم على الشركة الآن وسنتواصل معك على الواتساب.</span></div>
+<button class="btn primary" type="button" id="applyOpen" data-ar="قدّم على الشركة" data-en="Apply to the company">قدّم على الشركة</button>
+</div>
+</div></section>
+<section id="faq"><div class="wrap">
+<div class="section-head reveal"><div class="kicker" data-ar="أسئلة شائعة" data-en="FAQ">أسئلة شائعة</div><h2 data-ar="الأسئلة الشائعة" data-en="Frequently Asked Questions">الأسئلة الشائعة</h2></div>
+<div class="faq">
+<details class="reveal"><summary data-ar="ما هي الخدمات التي يقدمها أوكس برج؟" data-en="What services does Oxbridge offer?">ما هي الخدمات التي يقدمها أوكس برج؟</summary><p data-ar="خدمات الاستشارات الضريبية المعتمدة من الهيئة الاتحادية للضرائب (FTA)، التسجيل في ضريبة القيمة المضافة وضريبة الشركات، تقديم الإقرارات، شهادة الحالة الضريبية، التدقيق وإعداد القوائم المالية، المحاسبة ومسك الدفاتر، تصنيف المقاولين والمكاتب الاستشارية، تقارير المحكمة، وتصفية الشركات." data-en="FTA-approved tax consultancy services, VAT and Corporate Tax registration, return filing, tax clearance certificates, auditing and financial statements, bookkeeping, contractor and consultant classification, court reports, and company liquidation.">خدمات الاستشارات الضريبية المعتمدة من الهيئة الاتحادية للضرائب (FTA)، التسجيل في ضريبة القيمة المضافة وضريبة الشركات، تقديم الإقرارات، شهادة الحالة الضريبية، التدقيق وإعداد القوائم المالية، المحاسبة ومسك الدفاتر، تصنيف المقاولين والمكاتب الاستشارية، تقارير المحكمة، وتصفية الشركات.</p></details>
+<details class="reveal"><summary data-ar="هل أوكس برج وكيل ضريبي معتمد؟" data-en="Is Oxbridge an approved tax agent?">هل أوكس برج وكيل ضريبي معتمد؟</summary><p data-ar="نعم، أوكس برج وكيل ضريبي معتمد من الهيئة الاتحادية للضرائب برقم وكالة 30002190." data-en="Yes, Oxbridge is an FTA-approved Tax Agent with TAN 30002190.">نعم، أوكس برج وكيل ضريبي معتمد من الهيئة الاتحادية للضرائب برقم وكالة 30002190.</p></details>
+<details class="reveal"><summary data-ar="كيف أحصل على موعد أو استشارة؟" data-en="How do I get an appointment or consultation?">كيف أحصل على موعد أو استشارة؟</summary><p data-ar="تواصل معنا عبر الهاتف أو الواتساب على 050 553 8758، أو أرسل استفسارك من نموذج التواصل في الأسفل وسنرد عليك في أقرب وقت." data-en="Call or WhatsApp us on 050 553 8758, or send your enquiry through the contact form below and we will reply as soon as possible.">تواصل معنا عبر الهاتف أو الواتساب على 050 553 8758، أو أرسل استفسارك من نموذج التواصل في الأسفل وسنرد عليك في أقرب وقت.</p></details>
+</div>
+</div></section>
+<section class="careers" id="careers"><div class="wrap">
+<div class="section-head reveal"><div class="kicker" data-ar="الوظائف" data-en="CAREERS">الوظائف</div><h2 data-ar="انضم إلى فريق أوكس برج" data-en="Join the Oxbridge Team">انضم إلى فريق أوكس برج</h2><p data-ar="نبحث عن كفاءات مالية ومحاسبية للعمل في مدينة العين. أرسل طلبك عبر النموذج بالأسفل." data-en="We are looking for financial and accounting talent to work in Al Ain. Send your application through the form below.">نبحث عن كفاءات مالية ومحاسبية للعمل في مدينة العين. أرسل طلبك عبر النموذج بالأسفل.</p></div>
+<div class="jobs">
+<div class="job reveal"><span class="tag" data-ar="دوام كامل" data-en="Full-time">دوام كامل</span><h3 data-ar="محاسب" data-en="Accountant">محاسب</h3><ul><li data-ar="بكالوريوس محاسبة أو مالية" data-en="Bachelor's in accounting or finance">بكالوريوس محاسبة أو مالية</li><li data-ar="خبرة سنة على الأقل في المحاسبة ومسك الدفاتر" data-en="At least 1 year of accounting/bookkeeping experience">خبرة سنة على الأقل في المحاسبة ومسك الدفاتر</li><li data-ar="إجادة برامج المحاسبة و Excel" data-en="Good command of accounting software and Excel">إجادة برامج المحاسبة و Excel</li></ul><button class="apply" type="button" data-role="Accountant" data-ar="قدّم الآن" data-en="Apply Now">قدّم الآن</button></div>
+<div class="job reveal"><span class="tag" data-ar="دوام كامل" data-en="Full-time">دوام كامل</span><h3 data-ar="أخصائي ضرائب وامتثال" data-en="Tax &amp; Compliance Specialist">أخصائي ضرائب وامتثال</h3><ul><li data-ar="خبرة في ضريبة القيمة المضافة وضريبة الشركات" data-en="Experience in VAT and Corporate Tax">خبرة في ضريبة القيمة المضافة وضريبة الشركات</li><li data-ar="معرفة بإجراءات الهيئة الاتحادية للضرائب" data-en="Knowledge of FTA procedures">معرفة بإجراءات الهيئة الاتحادية للضرائب</li><li data-ar="اللغة العربية والإنجليزية" data-en="Arabic and English">اللغة العربية والإنجليزية</li></ul><button class="apply" type="button" data-role="Tax &amp; Compliance Specialist" data-ar="قدّم الآن" data-en="Apply Now">قدّم الآن</button></div>
+<div class="job reveal"><span class="tag" data-ar="دوام كامل" data-en="Full-time">دوام كامل</span><h3 data-ar="مدقق حسابات" data-en="Auditor">مدقق حسابات</h3><ul><li data-ar="خبرة في التدقيق وإعداد القوائم المالية" data-en="Experience in auditing and financial statements">خبرة في التدقيق وإعداد القوائم المالية</li><li data-ar="دقة عالية في العمل والالتزام" data-en="High accuracy and commitment">دقة عالية في العمل والالتزام</li></ul><button class="apply" type="button" data-role="Auditor" data-ar="قدّم الآن" data-en="Apply Now">قدّم الآن</button></div>
+<div class="job reveal"><span class="tag" data-ar="دوام جزئي / عن بُعد" data-en="Part-time / Remote">دوام جزئي / عن بُعد</span><h3 data-ar="منسق إداري" data-en="Administrative Coordinator">منسق إداري</h3><ul><li data-ar="مهارات تنظيمية وإجادة استخدام الحاسوب" data-en="Organisational skills and computer literacy">مهارات تنظيمية وإجادة استخدام الحاسوب</li><li data-ar="تواصل جيد بالعربية والإنجليزية" data-en="Good Arabic and English communication">تواصل جيد بالعربية والإنجليزية</li></ul><button class="apply" type="button" data-role="Administrative Coordinator" data-ar="قدّم الآن" data-en="Apply Now">قدّم الآن</button></div>
+</div>
+<div class="contact-card job-card reveal">
+<h3 data-ar="نموذج التقديم على الوظيفة" data-en="Job Application Form">نموذج التقديم على الوظيفة</h3>
+<form id="jobForm">
+<label for="jName" data-ar="الاسم الكامل" data-en="Full Name">الاسم الكامل</label>
+<input id="jName" required placeholder="الاسم الكامل">
+<label for="jPhone" data-ar="رقم الهاتف" data-en="Phone Number">رقم الهاتف</label>
+<input id="jPhone" required placeholder="+971 50 000 0000" dir="ltr">
+<label for="jRole" data-ar="الوظيفة المطلوبة" data-en="Position Applied For">الوظيفة المطلوبة</label>
+<select id="jRole"><option value="Accountant" data-ar="محاسب" data-en="Accountant">محاسب</option><option value="Tax &amp; Compliance Specialist" data-ar="أخصائي ضرائب وامتثال" data-en="Tax &amp; Compliance Specialist">أخصائي ضرائب وامتثال</option><option value="Auditor" data-ar="مدقق حسابات" data-en="Auditor">مدقق حسابات</option><option value="Administrative Coordinator" data-ar="منسق إداري" data-en="Administrative Coordinator">منسق إداري</option><option value="Other" data-ar="وظيفة أخرى" data-en="Other">وظيفة أخرى</option></select>
+<label for="jExp" data-ar="سنوات الخبرة" data-en="Years of Experience">سنوات الخبرة</label>
+<input id="jExp" inputmode="numeric" placeholder="3">
+<label for="jMsg" data-ar="نبذة عنك ومؤهلاتك" data-en="About You &amp; Qualifications">نبذة عنك ومؤهلاتك</label>
+<textarea id="jMsg" rows="4" placeholder="اكتب نبذة مختصرة عن خبرتك ومؤهلاتك"></textarea>
+<label for="jCv" data-ar="رابط السيرة الذاتية (اختياري)" data-en="CV Link (optional)">رابط السيرة الذاتية (اختياري)</label>
+<input id="jCv" dir="ltr" placeholder="https://drive.google.com/...">
+<p class="form-note" data-ar="ملاحظة: يمكنك إرسال السيرة الذاتية (PDF) عبر الواتساب بعد فتح المحادثة." data-en="Note: you can send your CV (PDF) via WhatsApp after the chat opens.">ملاحظة: يمكنك إرسال السيرة الذاتية (PDF) عبر الواتساب بعد فتح المحادثة.</p>
+<button class="btn primary" type="submit" data-ar="إرسال الطلب عبر واتساب" data-en="Submit via WhatsApp">إرسال الطلب عبر واتساب</button>
+</form>
 </div>
 </div></section>
 <section id="contact"><div class="wrap">
-<div class="section-head"><div class="kicker" data-ar="تواصل معنا" data-en="CONTACT US">تواصل معنا</div><h2 data-ar="معلومات التواصل والاستفسار" data-en="Contact Information &amp; Enquiry">معلومات التواصل والاستفسار</h2></div>
+<div class="section-head reveal"><div class="kicker" data-ar="تواصل معنا" data-en="CONTACT US">تواصل معنا</div><h2 data-ar="معلومات التواصل والاستفسار" data-en="Contact Information &amp; Enquiry">معلومات التواصل والاستفسار</h2></div>
 <div class="contact-grid">
-<div class="contact-line"><b data-ar="الهاتف والواتساب" data-en="Phone &amp; WhatsApp">الهاتف والواتساب</b><div class="phones" dir="ltr"><a href="https://wa.me" target="_blank">+971 55 888 6816</a><a href="https://wa.me" target="_blank">+971 50 553 8758</a><a href="tel:+97137629990">+971 3 762 9990</a></div></div>
+<div class="contact-card reveal">
 <h3 data-ar="بيانات الشركة" data-en="Company Details">بيانات الشركة</h3>
 <div class="contact-line"><b data-ar="العنوان" data-en="Address">العنوان</b><span data-ar="مبنى رقم 58، الطابق M2، مكتب رقم 203، مبنى موزان - مقابل مستشفى برجيل، شارع خليفة - العين" data-en="Building No. 58, Office 203, M2, Mauzan Building - Opposite Burjeel Hospital, Khalifa Street - Al Ain">مبنى رقم 58، الطابق M2، مكتب رقم 203، مبنى موزان - مقابل مستشفى برجيل، شارع خليفة - العين</span></div>
-<div class="contact-line"><b data-ar="الهاتف والواتساب" data-en="Phone &amp; WhatsApp">الهاتف والواتساب</b><div class="phones" dir="ltr"><a href="https://wa.me" target="_blank">+971 55 888 6816</a><a href="https://wa.me" target="_blank">+971 50 553 8758</a><a href="tel:+97137629990">+971 3 762 9990</a></div></div>
+<div class="contact-line"><b data-ar="الهاتف والواتساب" data-en="Phone &amp; WhatsApp">الهاتف والواتساب</b><div class="phones" dir="ltr"><a href="https://wa.me/971505538758" target="_blank" rel="noopener">+971 55 888 6816</a><a href="https://wa.me/971505538758" target="_blank" rel="noopener">+971 50 553 8758</a><a href="tel:+97137629990">+971 3 762 9990</a></div></div>
 <div class="contact-line"><b data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</b><a href="mailto:oxbridge.uae@gmail.com" dir="ltr" style="color:var(--blue);font-weight:700">oxbridge.uae@gmail.com</a></div>
-<div class="contact-line"><b data-ar="إنستغرام" data-en="Instagram">إنستغرام</b><a href="https://instagram.com" target="_blank" dir="ltr" style="color:var(--blue);font-weight:700">@oxbridgeuae</a></div>
+<div class="contact-line"><b data-ar="إنستغرام" data-en="Instagram">إنستغرام</b><a href="https://instagram.com/oxbridgeuae" target="_blank" rel="noopener" dir="ltr" style="color:var(--blue);font-weight:700">@oxbridgeuae</a></div>
 </div>
-<div class="contact-card">
+<div class="contact-card reveal">
 <h3 data-ar="أرسل استفسارك عبر واتساب" data-en="Send Enquiry via WhatsApp">أرسل استفسارك عبر واتساب</h3>
 <form id="contactForm">
 <label for="name" data-ar="الاسم" data-en="Name">الاسم</label>
@@ -112,6 +314,9 @@ footer{background:#0b1941;color:#cbd8f3;padding:28px 0}.foot{display:flex;justif
 <textarea id="message" required rows="4" placeholder="اكتب رسالتك هنا"></textarea>
 <button class="btn primary" type="submit" data-ar="إرسال عبر واتساب" data-en="Send via WhatsApp">إرسال عبر واتساب</button>
 </form>
+</div>
+</div>
+</div></section>
 <footer><div class="wrap foot">
 <span data-ar="© أوكس برج لتدقيق الحسابات والاستشارات الضريبية" data-en="© OXBRIDGE Auditing &amp; Tax Consultancy">© أوكس برج لتدقيق الحسابات والاستشارات الضريبية</span>
 <span dir="ltr">TAN: 30002190</span>
@@ -136,6 +341,13 @@ if (langBtn) {
     const msgIn = document.getElementById('message');
     if (nameIn) nameIn.placeholder = (lang === 'ar') ? 'الاسم الكامل' : 'Full Name';
     if (msgIn) msgIn.placeholder = (lang === 'ar') ? 'اكتب رسالتك هنا' : 'Write your message here';
+    const jMsgIn = document.getElementById('jMsg');
+    if (jMsgIn) jMsgIn.placeholder = (lang === 'ar') ? 'اكتب نبذة مختصرة عن خبرتك ومؤهلاتك' : 'Write a short summary of your experience and qualifications';
+    const jPh = { jName: ['الاسم الكامل', 'Full Name'], jExp: ['3', '3'], jCv: ['https://drive.google.com/...', 'https://drive.google.com/...'] };
+    Object.keys(jPh).forEach(function(id) {
+      const el = document.getElementById(id);
+      if (el) el.placeholder = jPh[id][lang === 'ar' ? 0 : 1];
+    });
   });
 }
 
@@ -159,52 +371,270 @@ if (cForm) {
     if (!n || !m) return;
     const prefix = (lang === 'ar') ? 'السلام عليكم أوكس برج،\nالاسم: ' : 'Hello Oxbridge,\nName: ';
     const fullText = prefix + n + '\n' + m;
-  const waLink = 'https://wa.me/' + '971505538758' + '?text=' + encodeURIComponent(fullText);
+    const waLink = 'https://wa.me/971505538758?text=' + encodeURIComponent(fullText);
     window.open(waLink, '_blank');
   });
 }
+
+/* Careers: apply buttons + application form */
+document.querySelectorAll('.job .apply').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    const sel = document.getElementById('jRole');
+    if (sel) {
+      const role = btn.dataset.role;
+      for (let i = 0; i < sel.options.length; i++) {
+        if (sel.options[i].value === role) sel.selectedIndex = i;
+      }
+    }
+    const card = document.getElementById('jobForm');
+    if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    const nameIn = document.getElementById('jName');
+    if (nameIn) setTimeout(function() { nameIn.focus({ preventScroll: true }); }, 400);
+  });
+});
+
+const jForm = document.getElementById('jobForm');
+if (jForm) {
+  jForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const n = document.getElementById('jName').value.trim();
+    const p = document.getElementById('jPhone').value.trim();
+    const r = document.getElementById('jRole').value;
+    const ex = document.getElementById('jExp').value.trim();
+    const m = document.getElementById('jMsg').value.trim();
+    const cv = document.getElementById('jCv').value.trim();
+    if (!n || !p) return;
+    const ar = lang === 'ar';
+    const lines = ar
+      ? ['السلام عليكم أوكس برج، أرغب في التقديم على وظيفة:', 'الاسم: ' + n, 'الهاتف: ' + p, 'الوظيفة: ' + r]
+      : ['Hello Oxbridge, I would like to apply for a position:', 'Name: ' + n, 'Phone: ' + p, 'Position: ' + r];
+    if (ex) lines.push((ar ? 'سنوات الخبرة: ' : 'Years of experience: ') + ex);
+    if (m) lines.push((ar ? 'نبذة: ' : 'About me: ') + m);
+    if (cv) lines.push((ar ? 'رابط السيرة الذاتية: ' : 'CV link: ') + cv);
+    window.open('https://wa.me/971505538758?text=' + encodeURIComponent(lines.join('\n')), '_blank');
+  });
+}
+
+/* Apply modal */
+(function() {
+  function init() {
+  var ov = document.getElementById('apOv');
+  var form = document.getElementById('apForm');
+  var sel = document.getElementById('apSvc');
+  if (!ov || !form || !sel) return;
+  var opts = {
+    ar: ['اختر الخدمة', 'التسجيل في ضريبة الشركات (9%)', 'التسجيل وإلغاء ضريبة القيمة المضافة', 'استرداد ضريبة مساكن المواطنين والمساجد', 'طلبات الإعفاء والتقسيط والاستثناءات', 'ضريبة العقارات التجارية', 'شهادة الحالة الضريبية وربط البريد', 'التدقيق والميزانية العمومية', 'المحاسبة ومسك الدفاتر', 'تصنيف المقاولين والاستشاريين', 'تقارير المحكمة', 'تصفية الشركات', 'الاستشارات المالية', 'خدمة أخرى'],
+    en: ['Choose a service', 'Corporate Tax Registration (9%)', 'VAT Registration & Cancellation', "Citizens' Homes & Mosques VAT Refund", 'Reconsiderations & Penalty Waivers', 'VAT on Commercial Property', 'Clearance Certificate & TRN Email', 'Auditing & Balance Sheet', 'Accounting & Bookkeeping', 'Contractor & Consultant Classification', 'Court Reports', 'Liquidation of Companies', 'Financial Consultancy', 'Other']
+  };
+  function fill() {
+    var idx = sel.selectedIndex;
+    var list = opts[lang === 'en' ? 'en' : 'ar'];
+    sel.innerHTML = '';
+    list.forEach(function(t, i) {
+      var o = document.createElement('option');
+      o.value = (i === 0) ? '' : t;
+      o.textContent = t;
+      sel.appendChild(o);
+    });
+    if (idx > 0 && idx < sel.options.length) sel.selectedIndex = idx;
+  }
+  fill();
+  var lBtn = document.getElementById('langBtn');
+  if (lBtn) lBtn.addEventListener('click', fill);
+
+  function open(name) {
+    fill();
+    if (name) {
+      for (var i = 0; i < sel.options.length; i++) if (sel.options[i].textContent === name) sel.selectedIndex = i;
+    }
+    ov.classList.add('show');
+    var n = document.getElementById('apName');
+    if (n) setTimeout(function() { n.focus(); }, 80);
+  }
+  function close() { ov.classList.remove('show'); }
+  window.oxApply = open;
+
+  var openBtn = document.getElementById('applyOpen');
+  if (openBtn) openBtn.addEventListener('click', function() { open(''); });
+  var navApply = document.getElementById('navApply');
+  if (navApply) navApply.addEventListener('click', function() { open(''); });
+  document.querySelectorAll('.card-apply').forEach(function(b) {
+    b.addEventListener('click', function() {
+      var parts = (b.dataset.item || '').split('|');
+      open(parts[1] || '');
+    });
+  });
+  var closeBtn = document.getElementById('apClose');
+  if (closeBtn) closeBtn.addEventListener('click', close);
+  ov.addEventListener('click', function(e) { if (e.target === ov) close(); });
+  document.addEventListener('keydown', function(e) { if (e.key === 'Escape') close(); });
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    var n = document.getElementById('apName').value.trim();
+    var ph = document.getElementById('apPhone').value.trim();
+    var svc = sel.value;
+    var note = document.getElementById('apNote').value.trim();
+    if (!n || !ph || !svc) { if (!n) document.getElementById('apName').focus(); else if (!ph) document.getElementById('apPhone').focus(); else sel.focus(); return; }
+    var ar = lang !== 'en';
+    var lines = ar
+      ? ['السلام عليكم أوكس برج، أرغب في التقديم على خدمة:', 'الاسم: ' + n, 'الهاتف: ' + ph, 'الخدمة: ' + svc]
+      : ['Hello Oxbridge, I would like to apply for:', 'Name: ' + n, 'Phone: ' + ph, 'Service: ' + svc];
+    if (note) lines.push((ar ? 'ملاحظات: ' : 'Notes: ') + note);
+    window.open('https://wa.me/971505538758?text=' + encodeURIComponent(lines.join('\n')), '_blank');
+    close();
+    form.reset();
+  });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+/* Reveal on scroll */
+(function() {
+  const items = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    items.forEach(function(el) { el.classList.add('in'); });
+    return;
+  }
+  const io = new IntersectionObserver(function(entries) {
+    entries.forEach(function(en) {
+      if (en.isIntersecting) {
+        en.target.classList.add('in');
+        io.unobserve(en.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  items.forEach(function(el) { io.observe(el); });
+})();
+
+/* Staggered bars in the about visual */
+document.querySelectorAll('.chart-bars span').forEach(function(b, i) {
+  b.style.animationDelay = (i * 0.18) + 's';
+  b.style.animationDuration = (1.8 + (i % 3) * 0.4) + 's';
+});
 </script>
+
+<!-- APPLY MODAL -->
+<div class="ap-ov" id="apOv">
+<div class="ap-box">
+<button class="ap-close" id="apClose" type="button">✕</button>
+<h3 data-ar="قدّم على الشركة" data-en="Apply to the company">قدّم على الشركة</h3>
+<p data-ar="عبّي البيانات وبنفتح لك الواتساب برسالة جاهزة." data-en="Fill in your details and we will open WhatsApp with a ready message.">عبّي البيانات وبنفتح لك الواتساب برسالة جاهزة.</p>
+<form id="apForm">
+<label for="apName" data-ar="الاسم الكامل" data-en="Full Name">الاسم الكامل</label>
+<input id="apName" data-ph-ar="اكتب اسمك" data-ph-en="Your name" type="text">
+<label for="apPhone" data-ar="رقم الهاتف" data-en="Phone Number">رقم الهاتف</label>
+<input id="apPhone" dir="ltr" data-ph-ar="05x xxx xxxx" data-ph-en="05x xxx xxxx" type="tel">
+<label for="apSvc" data-ar="الخدمة المطلوبة" data-en="Service Needed">الخدمة المطلوبة</label>
+<select id="apSvc"></select>
+<label for="apNote" data-ar="ملاحظات (اختياري)" data-en="Notes (optional)">ملاحظات (اختياري)</label>
+<textarea id="apNote" rows="3" data-ph-ar="اكتب تفاصيل شركتك أو طلبك" data-ph-en="Tell us about your company or request"></textarea>
+<button class="btn primary" type="submit" style="width:100%" data-ar="إرسال الطلب عبر الواتساب" data-en="Send via WhatsApp">إرسال الطلب عبر الواتساب</button>
+</form>
+</div>
+</div>
 
 <!-- OXBRIDGE AI -->
 <style>
-#ox-btn{position:fixed;bottom:20px;left:20px;z-index:99998;background:#10245a;color:#fff;border:0;border-radius:50px;padding:13px 20px;font:bold 14px Tahoma,Arial;cursor:pointer;box-shadow:0 8px 25px rgba(0,0,0,.3);white-space:nowrap}
-#ox-box{position:fixed;bottom:80px;left:20px;z-index:99999;width:360px;max-width:calc(100vw - 24px);height:480px;max-height:70dvh;background:#fff;border:1px solid #dce5f2;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.25);display:none;flex-direction:column;overflow:hidden;font-family:Tahoma,Arial}
-#ox-box.show{display:flex}
-.ox-top{background:#10245a;color:#fff;padding:12px 15px;display:flex;justify-content:space-between;align-items:center}
-.ox-msgs{flex:1;overflow-y:auto;padding:12px;background:#f7faff;display:flex;flex-direction:column;gap:8px}
-.ox-m{max-width:85%;padding:10px 12px;border-radius:12px;font-size:13px;line-height:1.5}
-.ox-b{background:#fff;border:1px solid #e2e8f0;align-self:flex-start}
-.ox-u{background:#173b91;color:#fff;align-self:flex-end}
-.ox-act{display:inline-block;margin-top:6px;padding:6px 12px;background:#19b9dc;color:#06264c;border-radius:8px;font-weight:bold;text-decoration:none;font-size:12px}
-#ox-st{font-size:11px;color:#52607a;padding:4px 12px;background:#eef5ff}
-.ox-bar{display:flex;gap:6px;padding:8px;border-top:1px solid #e2e8f0;background:#fff}
-#ox-in{flex:1;border:1px solid #cbd5e1;border-radius:10px;padding:9px;font:16px Tahoma,Arial;margin:0;min-width:0}
-#ox-mic,#ox-go{border:0;border-radius:10px;height:40px;padding:0 12px;cursor:pointer;font-weight:bold}
-#ox-mic{background:#f1f5f9;font-size:17px}
-#ox-mic.rec{background:#e32636;color:#fff}
-#ox-go{background:#19b9dc;color:#06264c}
+/* Floating launcher */
+#ox-btn{position:fixed;bottom:22px;left:22px;z-index:99998;display:flex;align-items:center;gap:9px;background:linear-gradient(120deg,#10245a,#1838b7);color:#fff;border:0;border-radius:50px;padding:12px 18px 12px 14px;font:bold 14px Tahoma,Arial;cursor:pointer;box-shadow:0 12px 30px rgba(16,36,90,.42);white-space:nowrap;animation:oxBob 3.4s ease-in-out infinite;transition:transform .25s,box-shadow .25s,opacity .25s}
+#ox-btn:hover{transform:translateY(-4px) scale(1.03);box-shadow:0 18px 40px rgba(16,36,90,.5);animation-play-state:paused}
+#ox-btn::before{content:"";position:absolute;inset:-6px;border-radius:50px;border:2px solid #19b9dc66;animation:oxRing 2.4s ease-out infinite;pointer-events:none}
+#ox-btn .ox-sp{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#19b9dc,#4de3ff);display:grid;place-items:center;font-size:14px;color:#06264c;animation:oxSpin 6s linear infinite}
+#ox-btn .ox-dot{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 #4ade80aa;animation:oxPulse 1.8s infinite}
+#ox-btn.ox-open{opacity:0;pointer-events:none;transform:translateY(14px) scale(.9);animation:none}
+@keyframes oxBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes oxRing{0%{transform:scale(.92);opacity:.9}100%{transform:scale(1.14);opacity:0}}
+@keyframes oxSpin{to{transform:rotate(360deg)}}
+@keyframes oxPulse{0%{box-shadow:0 0 0 0 #4ade80aa}70%{box-shadow:0 0 0 9px #4ade8000}100%{box-shadow:0 0 0 0 #4ade8000}}
+
+/* Panel */
+#ox-box{position:fixed;bottom:22px;left:22px;z-index:99999;width:370px;max-width:calc(100vw - 24px);height:520px;max-height:78dvh;background:#fff;border:1px solid #dce5f2;border-radius:22px;box-shadow:0 28px 70px rgba(9,22,58,.34);display:flex;flex-direction:column;overflow:hidden;font-family:Tahoma,Arial;transform-origin:bottom left;opacity:0;visibility:hidden;transform:translateY(18px) scale(.94);transition:opacity .28s ease,transform .28s cubic-bezier(.2,.9,.3,1.2),visibility .28s}
+#ox-box.show{opacity:1;visibility:visible;transform:none}
+.ox-top{position:relative;background:linear-gradient(120deg,#0c1d4c,#1838b7 62%,#19b9dc);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;overflow:hidden}
+.ox-top::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#ffffff2e 50%,transparent 65%);background-size:240% 100%;animation:oxShine 4.5s linear infinite;pointer-events:none}
+.ox-brand{display:flex;align-items:center;gap:10px;position:relative;z-index:1}
+.ox-av{width:36px;height:36px;border-radius:50%;background:#ffffff26;display:grid;place-items:center;font-size:17px;box-shadow:0 0 0 2px #ffffff40;animation:oxFloat 3.6s ease-in-out infinite}
+.ox-brand b{display:block;font-size:14px;letter-spacing:.4px}
+.ox-brand small{display:flex;align-items:center;gap:6px;font-size:11px;color:#c9e9ff}
+.ox-live{width:7px;height:7px;border-radius:50%;background:#4ade80;animation:oxPulse 1.8s infinite}
+.ox-tools{display:flex;gap:6px;position:relative;z-index:1}
+.ox-tools button{width:32px;height:32px;border:0;border-radius:10px;background:#ffffff2b;color:#fff;font-size:15px;cursor:pointer;transition:background .2s,transform .2s}
+.ox-tools button:hover{background:#ffffff45;transform:translateY(-2px)}
+@keyframes oxShine{from{background-position:140% 0}to{background-position:-60% 0}}
+@keyframes oxFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-4px) rotate(4deg)}}
+
+.ox-msgs{flex:1;overflow-y:auto;padding:14px;background:radial-gradient(1200px 40% at 50% 0,#eaf4ff,#f7faff 70%);display:flex;flex-direction:column;gap:9px;scroll-behavior:smooth}
+.ox-m{max-width:86%;padding:11px 13px;border-radius:16px;font-size:13px;line-height:1.55;animation:oxIn .3s ease both;box-shadow:0 4px 14px #10245a12}
+.ox-b{background:#fff;border:1px solid #e2e8f0;align-self:flex-start;border-bottom-left-radius:5px}
+.ox-u{background:linear-gradient(120deg,#173b91,#1838b7);color:#fff;align-self:flex-end;border-bottom-right-radius:5px}
+.ox-act{display:inline-block;margin-top:8px;padding:7px 13px;background:#19b9dc;color:#06264c;border-radius:9px;font-weight:bold;text-decoration:none;font-size:12px;transition:transform .2s,background .2s}
+.ox-act:hover{transform:translateX(-3px);background:#4de3ff}
+@keyframes oxIn{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+
+/* Typing indicator */
+.ox-typ{display:flex;gap:5px;align-items:center;align-self:flex-start;background:#fff;border:1px solid #e2e8f0;border-radius:16px;border-bottom-left-radius:5px;padding:12px 14px}
+.ox-typ i{width:7px;height:7px;border-radius:50%;background:#1838b7;animation:oxDot 1.1s infinite ease-in-out}
+.ox-typ i:nth-child(2){animation-delay:.15s}
+.ox-typ i:nth-child(3){animation-delay:.3s}
+@keyframes oxDot{0%,80%,100%{transform:translateY(0);opacity:.35}40%{transform:translateY(-6px);opacity:1}}
+
+#ox-st{font-size:11px;color:#52607a;padding:5px 14px;background:#eef5ff;border-top:1px solid #e2e8f0;min-height:0;transition:all .2s}
+#ox-st:empty{display:none}
+.ox-bar{display:flex;gap:7px;padding:10px;border-top:1px solid #e2e8f0;background:#fff;align-items:center}
+#ox-in{flex:1;border:1.5px solid #cbd5e1;border-radius:12px;padding:10px 12px;font:15px Tahoma,Arial;margin:0;min-width:0;transition:border-color .2s,box-shadow .2s}
+#ox-in:focus{outline:none;border-color:#19b9dc;box-shadow:0 0 0 4px #19b9dc2b}
+#ox-mic,#ox-go{border:0;border-radius:12px;height:42px;width:42px;padding:0;cursor:pointer;font-weight:bold;transition:transform .2s,box-shadow .2s}
+#ox-mic{background:#eef5ff;font-size:17px}
+#ox-mic:hover{transform:translateY(-2px)}
+#ox-mic.rec{background:#e32636;color:#fff;animation:oxRec 1s infinite}
+@keyframes oxRec{0%,100%{box-shadow:0 0 0 0 #e3263666}50%{box-shadow:0 0 0 8px #e3263600}}
+#ox-go{background:linear-gradient(120deg,#19b9dc,#4de3ff);color:#06264c;font-size:16px}
+#ox-go:hover{transform:translateY(-2px);box-shadow:0 10px 22px #19b9dc59}
+@media(max-width:480px){#ox-box{left:12px;right:12px;bottom:14px;width:auto;height:76dvh}#ox-btn{left:12px;bottom:16px}}
+@media(prefers-reduced-motion:reduce){#ox-btn,#ox-btn::before,#ox-btn .ox-sp,.ox-top::after,.ox-av,.ox-live,.ox-typ i{animation:none!important}}
 </style>
 
-<button id="ox-btn" type="button" onclick="document.getElementById('ox-box').classList.toggle('show')">✦ اسأل مساعد أوكس برج</button>
+<button id="ox-btn" type="button" aria-label="اسأل مساعد أوكس برج"><span class="ox-sp">✦</span><span>اسأل مساعد أوكس برج</span><span class="ox-dot"></span></button>
 
-<div id="ox-box">
+<div id="ox-box" role="dialog" aria-label="OXBRIDGE AI">
   <div class="ox-top">
-    <strong>OXBRIDGE AI</strong>
-    <div>
-      <button id="ox-snd" type="button">🔊</button>
-      <button type="button" onclick="document.getElementById('ox-box').classList.remove('show')">×</button>
+    <div class="ox-brand">
+      <span class="ox-av">✦</span>
+      <span><b>OXBRIDGE AI</b><small><span class="ox-live"></span>مساعدك المالي والضريبي</small></span>
+    </div>
+    <div class="ox-tools">
+      <button id="ox-snd" type="button" title="الصوت">🔊</button>
+      <button id="ox-x" type="button" title="إغلاق">✕</button>
     </div>
   </div>
-  <div class="ox-msgs" id="ox-msgs">
-    <div class="ox-m ox-b">مرحباً بك في أوكس برج! اضغط 🎤 للتحدث أو اكتب: (انقلني للواتساب) أو (اتصل بالشركة).</div>
-  </div>
-  <div id="ox-st">جاهز للاستماع أو الكتابة</div>
+  <div class="ox-msgs" id="ox-msgs"></div>
+  <div id="ox-st"></div>
   <div class="ox-bar">
-    <button id="ox-mic" type="button">🎤</button>
+    <button id="ox-mic" type="button" title="تحدث">🎤</button>
     <input id="ox-in" type="text" placeholder="اكتب أو تحدث هنا...">
-    <button id="ox-go" type="button">إرسال</button>
+    <button id="ox-go" type="button" aria-label="إرسال">➤</button>
   </div>
 </div>
+
+<script>
+/* Assistant open/close */
+(function(){
+  var btn = document.getElementById('ox-btn');
+  var box = document.getElementById('ox-box');
+  var x = document.getElementById('ox-x');
+  if (!btn || !box) return;
+  function toggle(on) {
+    box.classList.toggle('show', on);
+    btn.classList.toggle('ox-open', on);
+    if (on) { var inp = document.getElementById('ox-in'); if (inp) setTimeout(function(){ inp.focus(); }, 260); }
+  }
+  btn.addEventListener('click', function(){ toggle(!box.classList.contains('show')); });
+  if (x) x.addEventListener('click', function(){ toggle(false); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') toggle(false); });
+})();
+</script>
 
 <script>
 const oxMsgs = document.getElementById('ox-msgs');
@@ -249,7 +679,7 @@ function oxPut(text, cls, btn) {
     d.appendChild(document.createElement('br'));
     d.appendChild(a);
   }
-   oxMsgs.appendChild(d);
+  oxMsgs.appendChild(d);
   oxMsgs.scrollTop = oxMsgs.scrollHeight;
   return d;
 }
@@ -262,7 +692,7 @@ async function oxRun(spokenText) {
   const q = t.toLowerCase().replace(/\s+/g, '');
 
   if (q.includes('واتس') || q.includes('whatsapp') || q.includes('وتساب')) {
-const url = 'https://wa.me/' + '971505538758';
+    const url = 'https://wa.me/971505538758';
     const r = oxIsAr() ? 'جاري نقلك لواتساب أوكس برج (0505538758)...' : 'Opening Oxbridge WhatsApp (+971 50 553 8758)...';
     oxPut(r, 'ox-b', { u: url, l: oxIsAr() ? 'فتح الواتساب (0505538758)' : 'Open WhatsApp' });
     oxSay(r);
@@ -286,23 +716,136 @@ const url = 'https://wa.me/' + '971505538758';
     return;
   }
 
-  const w = oxPut(oxIsAr() ? 'جاري الرد...' : 'Thinking...', 'ox-b');
+  const w = document.createElement('div');
+  w.className = 'ox-m ox-b ox-typ';
+  w.setAttribute('aria-label', oxIsAr() ? 'جاري الرد...' : 'Thinking...');
+  w.innerHTML = '<i></i><i></i><i></i>';
+  oxMsgs.appendChild(w);
+  oxMsgs.scrollTop = oxMsgs.scrollHeight;
+  let replied = false;
+
+  /* 1) Try the AI backend when it exists (site deployed with /api/chat) */
   try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(function() { ctrl.abort(); }, 9000);
     const res = await fetch('/api/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message: t, history: oxHist.slice(-6), language: oxIsAr() ? 'ar' : 'en' })
+      body: JSON.stringify({ message: t, history: oxHist.slice(-6), language: oxIsAr() ? 'ar' : 'en' }),
+      signal: ctrl.signal
     });
-    const d = await res.json();
-    if (!res.ok) throw new Error('err');
-    w.textContent = d.reply;
-    oxSay(d.reply);
-    oxHist.push({ role: 'user', content: t }, { role: 'assistant', content: d.reply });
-  } catch (e) {
-    const err = oxIsAr() ? 'تواصل معنا مباشرة عبر الواتساب (0505538758) أو الاتصال الهاتفي!' : 'Contact us directly via WhatsApp or phone!';
-    w.textContent = err;
-    oxSay(err);
+    clearTimeout(timer);
+    if (res.ok) {
+      const d = await res.json();
+      if (d && d.reply) {
+        w.classList.remove('ox-typ');
+        w.textContent = d.reply;
+        oxSay(d.reply);
+        oxHist.push({ role: 'user', content: t }, { role: 'assistant', content: d.reply });
+        replied = true;
+      }
+    }
+  } catch (e) {}
+
+  /* 2) Local answers so the assistant always works without a server */
+  if (!replied) {
+    await new Promise(function(r) { setTimeout(r, 450); });
+    const ans = oxLocal(t);
+    w.classList.remove('ox-typ');
+    w.textContent = ans.text;
+    if (ans.btn) {
+      const link = document.createElement('a');
+      link.className = 'ox-act';
+      link.href = ans.btn.u;
+      if (ans.btn.u.startsWith('http')) link.target = '_blank';
+      link.textContent = ans.btn.l;
+      w.appendChild(document.createElement('br'));
+      w.appendChild(link);
+    }
+    oxSay(ans.text);
+    oxHist.push({ role: 'user', content: t }, { role: 'assistant', content: ans.text });
   }
+  oxMsgs.scrollTop = oxMsgs.scrollHeight;
+}
+
+/* Local knowledge base: answers from Oxbridge's real details only */
+function oxLocal(raw) {
+  const ar = oxIsAr();
+  const t = raw.toLowerCase();
+  const has = function() {
+    for (let i = 0; i < arguments.length; i++) { if (t.indexOf(arguments[i]) > -1) return true; }
+    return false;
+  };
+  const WA = { u: 'https://wa.me/971505538758', l: ar ? 'تواصل عبر الواتساب (0505538758)' : 'Chat on WhatsApp (+971 50 553 8758)' };
+  const TEL = { u: 'tel:+97137629990', l: ar ? 'اتصل: 03 762 9990' : 'Call: 03 762 9990' };
+
+  if (has('السلام', 'هلا', 'مرحبا', 'اهلا', 'أهلا', 'hi', 'hello', 'hey')) {
+    return { text: ar
+      ? 'أهلاً وسهلاً بك في أوكس برج لتدقيق الحسابات والاستشارات الضريبية - العين. كيف أقدر أساعدك؟ (خدماتنا، العنوان، الوظائف، أو رقم التواصل)'
+      : 'Welcome to Oxbridge Auditing & Tax Consultancy, Al Ain. How can I help? (Services, location, careers or contact)' };
+  }
+
+  if (has('ضريب', 'ضريبة', 'tax', 'vat', 'قيمة مضافة', 'fta', 'هيئة')) {
+    return { text: ar
+      ? 'خدماتنا الضريبية لدى الهيئة الاتحادية للضرائب: تسجيل ضريبة الشركات (9%)، التسجيل وإلغاء ضريبة القيمة المضافة (5%)، تقديم الإقرارات، استرداد ضريبة مساكن المواطنين والمساجد، طلبات الإعفاء والتقسيط، ضريبة العقارات التجارية، وشهادة الحالة الضريبية.'
+      : 'Our FTA services: Corporate Tax registration (9%), VAT registration & cancellation (5%), VAT filing, VAT refund for citizens\' homes and mosques, penalty waivers & installments, commercial property VAT, and tax clearance certificates.',
+      btn: { u: 'services-tax.html', l: ar ? 'تفاصيل الخدمة' : 'Service details' } };
+  }
+
+  if (has('تدقيق', 'محاسب', 'ميزانية', 'تصنيف', 'مقاول', 'تصفية', 'audit', 'account', 'bookkeep', 'liquidation', 'classification', 'balance')) {
+    return { text: ar
+      ? 'خدمات المحاسبة والتدقيق: تدقيق الحسابات والميزانية العمومية المعتمدة، المحاسبة ومسك الدفاتر، تصنيف المقاولين والاستشاريين، تقارير المحكمة، تصفية الشركات، والاستشارات المالية.'
+      : 'Accounting & audit services: auditing and certified balance sheets, bookkeeping, contractor & consultant classification, court reports, company liquidation, and financial consultancy.',
+      btn: { u: 'services-accounting.html', l: ar ? 'تفاصيل الخدمة' : 'Service details' } };
+  }
+
+  if (has('خدم', 'عرض', 'تقدمون', 'وش تقدم', 'service', 'offer')) {
+    return { text: ar
+      ? 'نقدم قسمين: 1) الاستشارات الضريبية لدى الهيئة الاتحادية للضرائب. 2) المحاسبة والتدقيق والتصنيف، تقارير المحاكم، تصفية الشركات، والاستشارات المالية. اضغط للتفاصيل.'
+      : 'We offer two categories: 1) Tax consultancy with the FTA. 2) Accounting, audit & classification, court reports, liquidation and financial consultancy. Tap for details.',
+      btn: { u: 'services.html', l: ar ? 'صفحة الخدمات' : 'Services page' } };
+  }
+
+  if (has('وظيف', 'شاغر', 'توظيف', 'job', 'career', 'vacancy', 'hiring')) {
+    return { text: ar
+      ? 'لدينا وظائف مفتوحة: محاسب، أخصائي ضرائب وامتثال، مدقق حسابات، ومنسق إداري. اختر الوظيفة وقدّم من خلال نموذج التقديم.'
+      : 'Open roles: Accountant, Tax & Compliance Specialist, Auditor, and Admin Coordinator. Pick a role and apply via the form.',
+      btn: { u: 'index.html#careers', l: ar ? 'صفحة الوظائف' : 'Careers' } };
+  }
+
+  if (has('عنوان', 'موقع', 'وين', 'مكان', 'العين', 'address', 'location', 'where', 'office', 'مكتب')) {
+    return { text: ar
+      ? 'عنواننا: مبنى 58، الطابق M2، مكتب 203، مبنى موزان - مقابل مستشفى برجيل، شارع خليفة - العين، الإمارات.'
+      : 'Our address: Mauzan Building 58, M2 Floor, Office 203 - Opposite Burjeel Hospital, Khalifa Street, Al Ain, UAE.',
+      btn: { u: 'https://maps.google.com/?q=Oxbridge+Auditing+Tax+Consultancy+Al+Ain', l: ar ? 'افتح الخريطة' : 'Open map' } };
+  }
+
+  if (has('بريد', 'ايميل', 'email', 'mail')) {
+    return { text: ar ? 'راسلنا على: oxbridge.uae@gmail.com' : 'Email us: oxbridge.uae@gmail.com',
+      btn: { u: 'mailto:oxbridge.uae@gmail.com', l: 'oxbridge.uae@gmail.com' } };
+  }
+
+  if (has('انستا', 'انستقرام', 'instagram')) {
+    return { text: ar ? 'حسابنا على إنستغرام: @oxbridgeuae' : 'Our Instagram: @oxbridgeuae',
+      btn: { u: 'https://instagram.com/oxbridgeuae', l: ar ? 'افتح إنستغرام' : 'Open Instagram' } };
+  }
+
+  if (has('سعر', 'تكلفة', 'كم', 'price', 'cost', 'fee')) {
+    return { text: ar
+      ? 'التسعير يعتمد على نوع الخدمة وحجم العمل. تواصل معنا على الواتساب أو الهاتف للحصول على عرض سعر دقيق.'
+      : 'Pricing depends on the service and scope of work. Reach us on WhatsApp or by phone for an accurate quote.', btn: WA };
+  }
+
+  if (has('مواعيد', 'وقت', 'ساعات', 'دوام', 'hours', 'open', 'time')) {
+    return { text: ar
+      ? 'للتواصل ومعرفة مواعيد العمل: اتصل على 03 762 9990 أو الواتساب 050 553 8758.'
+      : 'For working hours: call 03 762 9990 or WhatsApp 050 553 8758.', btn: TEL };
+  }
+
+  return { text: ar
+    ? 'حتى أقدر أساعدك بدقة: اختر (الخدمات) أو (العنوان) أو (الوظائف)، أو تواصل معنا مباشرة عبر الواتساب (0505538758) أو الهاتف (03 762 9990).'
+    : 'To help you accurately: ask about (services), (location) or (careers), or contact us directly via WhatsApp (050 553 8758) or phone (03 762 9990).',
+    btn: WA };
 }
 
 oxGo.addEventListener('click', function() { oxRun(); });
@@ -329,5 +872,3 @@ if (SpeechRec) {
 </script>
 </body>
 </html>
-
-
